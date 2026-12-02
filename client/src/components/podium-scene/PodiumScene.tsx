@@ -31,7 +31,7 @@ export interface PodiumSceneProps {
 
 // the lockup's flicker on a change of brand: how long each flash holds (ms),
 // alternating target / previous, ending on the target
-const FLICKER = [100, 90, 120, 160];
+const FLICKER = [200, 90, 80, 80]; // two flashes: a slow one, then a quick one
 
 export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
   const target: "kobalt" | "amra" = active ? "amra" : "kobalt";
