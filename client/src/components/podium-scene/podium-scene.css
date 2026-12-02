@@ -102,34 +102,64 @@
   100% { transform: translate(10%, 90%) scale(1); }
 }
 
-/* ---------- side nav and lockup */
+/* ---------- side nav and lockup
+   The card is the app window: the side panel at the left, at the export's
+   width, then white main area running off the right and bottom of the frame. The nav is shown at
+   --un so all five menu items fit. */
+.pod {
+  /* 1 export px of the side nav: 0.44 frame px per unit at a 453px frame */
+  --un: calc(100cqw * 0.44 / 453);
+}
 .pod-card {
   position: absolute;
   left: 13%;
   top: 11%;
-  width: calc(var(--u) * 512);
-  height: calc(var(--u) * 662);
+  right: -4%;
+  bottom: -6%;
+  border-top-left-radius: calc(var(--un) * 24);
+}
+.pod-layer .pod-card {
+  background: #fff;
+  /* subtle lift: a soft neutral shadow plus a faint brand-tinted one */
+  box-shadow:
+    0 calc(var(--un) * 4) calc(var(--un) * 12) rgba(0, 0, 0, 0.06),
+    0 calc(var(--un) * 20) calc(var(--un) * 60) color-mix(in srgb, var(--pod-shadow) 26%, transparent);
+}
+/* the side panel at the export's width, drawn in CSS so it runs the full
+   height; the nav export (divider trimmed) sits on it */
+.pod-side {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--un) * 512);
+  background: #fafafa;
+  border-right: 1px solid #ededed;
+  border-top-left-radius: inherit;
 }
 .pod-nav {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: 0;
+  top: 0;
+  width: calc(var(--un) * 510);
+  height: calc(var(--un) * 662);
   display: block;
   max-width: none;
-  /* subtle lift: a soft neutral shadow plus a faint brand-tinted one */
-  filter:
-    drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0, 0, 0, 0.06))
-    drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 30) color-mix(in srgb, var(--pod-shadow) 26%, transparent));
 }
 .pod-card--logos { z-index: 1; pointer-events: none; }
+.pod-logo--kobalt { --pad: 21; } /* px before the K, in the 606px export */
+.pod-logo--amra { --pad: 3; } /* px before the orb */
 .pod-layer--kobalt { --pod-shadow: var(--pod-kobalt-dark); }
 .pod-layer--amra { --pod-shadow: var(--pod-amra-dark); }
 .pod-logo {
   position: absolute;
-  left: calc(var(--u) * 33);
-  top: calc(var(--u) * 42);
-  width: calc(var(--u) * 157);
+  /* a little smaller than before, centred in the space above Clients, so it
+     has more room above and below */
+  /* the mark's left edge lines up with the nav icons (x 35 in the nav
+     export): each logo PNG has its own padding before the mark */
+  left: calc(var(--un) * 35 - var(--u) * 118 * var(--pad) / 606);
+  top: calc(var(--un) * 56);
+  width: calc(var(--u) * 118);
   height: auto;
   display: block;
   max-width: none;
