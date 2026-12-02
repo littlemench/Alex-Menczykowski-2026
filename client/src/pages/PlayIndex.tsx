@@ -1,5 +1,6 @@
-import { Link } from "wouter";
 import Layout from "@/components/Layout";
+import ShotsBurst from "@/components/shots-burst/ShotsBurst";
+import LJEqualiser from "@/components/lj-equaliser/LJEqualiser";
 import AnimatedThumbnail from "@/components/animated-thumbnail/AnimatedThumbnail";
 import PeelSticker from "@/components/peel-sticker/PeelSticker";
 
@@ -8,11 +9,11 @@ export default function PlayIndex() {
     <Layout>
       <section className="layout-grid">
         <div className="space-y-16">
-          {/* Shots */}
+          {/* Shots: film photos hard-cutting behind the logo on hover */}
           <div className="content-width">
-            <a href="http://shots.photography/" target="_blank" rel="noopener noreferrer" className="block group">
-              <img src="/Preview-Shots.png" alt="Shots" className="w-full h-auto rounded-[2px]" />
-            </a>
+            <AnimatedThumbnail href="http://shots.photography/" label="Shots" touchMode="whileVisible">
+              {({ active, reducedMotion }) => <ShotsBurst active={active} reducedMotion={reducedMotion} />}
+            </AnimatedThumbnail>
           </div>
 
           {/* Kobalt25: peeling clear-vinyl sticker */}
@@ -30,25 +31,11 @@ export default function PlayIndex() {
             </AnimatedThumbnail>
           </div>
 
-          {/* List Jockey */}
+          {/* List Jockey: the wordmark's pixels become an equaliser on hover */}
           <div className="content-width">
-            <Link href="/play/listjockey" className="block group">
-              <img src="/Preview-LJ.png" alt="List Jockey" className="w-full h-auto rounded-[2px]" />
-            </Link>
-          </div>
-
-          {/* AI Caddy */}
-          <div className="content-width opacity-60">
-            <div className="cursor-not-allowed">
-              <img src="/Preview-AICaddy.png" alt="AI Caddy" className="w-full h-auto rounded-[2px]" />
-            </div>
-          </div>
-
-          {/* Beeline */}
-          <div className="content-width opacity-60">
-            <div className="cursor-not-allowed">
-              <img src="/Preview-Beeline.png" alt="Beeline" className="w-full h-auto rounded-[2px]" />
-            </div>
+            <AnimatedThumbnail href="/play/listjockey" label="List Jockey" touchMode="whileVisible">
+              {({ active, reducedMotion }) => <LJEqualiser active={active} reducedMotion={reducedMotion} />}
+            </AnimatedThumbnail>
           </div>
         </div>
 
