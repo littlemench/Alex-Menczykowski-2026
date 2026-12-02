@@ -152,23 +152,47 @@
   max-width: none;
 }
 .pod-card--logos { z-index: 1; pointer-events: none; }
-.pod-logo { --pad: 21; } /* px before the K, in the 606px exports */
+.pod-logo-box { --pad: 21; } /* px before the K, in the 606px exports */
 .pod-layer--kobalt { --pod-shadow: var(--pod-kobalt-dark); }
 .pod-layer--amra { --pod-shadow: var(--pod-amra-dark); }
-.pod-logo {
+/* the lockup's box: both logos and the glitch layers share it */
+.pod-logo-box {
   position: absolute;
-  /* a little smaller than before, centred in the space above Clients, so it
-     has more room above and below */
   /* both logos sit in exactly the same place, so the slash and "Podium"
      overlap (they share the same x in both 606px exports); the K's left
-     edge lines up with the nav icons (x 35 in the nav export), and the
-     wider orb starts slightly left of them */
+     edge lines up with the nav icons (x 35 in the nav export) */
   left: calc(var(--ul) * 35 - var(--u) * 118 * var(--pad) / 606);
   top: calc(var(--ul) * 80); /* centred between the window's top and Clients */
   width: calc(var(--u) * 118);
-  height: auto;
+  aspect-ratio: 606 / 102;
+}
+.pod-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
   max-width: none;
+}
+.pod-slice { opacity: 0.9; }
+.pod-ghost {
+  position: absolute;
+  inset: 0;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  opacity: 0.5;
+}
+.pod-ghost--r { background: #ff2a55; }
+.pod-ghost--c { background: #00d6ff; }
+.pod-scan {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  mix-blend-mode: screen;
 }
 
 /* still grain over everything, as in the exports */

@@ -24,6 +24,13 @@ const BRANDS = [
   { key: "amra", grad: "/podium/grad-amra.webp", nav: "/podium/nav-amra.webp", logo: "/podium/logo-amra.png" },
 ] as const;
 
+const BRAND_LOGO = { kobalt: "/podium/logo-kobalt.png", amra: "/podium/logo-amra.png" } as const;
+const ghostStyle = (src: string, split: number) => ({
+  maskImage: `url(${src})`,
+  WebkitMaskImage: `url(${src})`,
+  transform: `translateX(${split}%)`,
+});
+
 export interface PodiumSceneProps {
   active: boolean;
   reducedMotion?: boolean;
@@ -31,23 +38,45 @@ export interface PodiumSceneProps {
 
 // the lockup's flicker on a change of brand: how long each flash holds (ms),
 // alternating target / previous, ending on the target
-const FLICKER = [200, 90, 80, 80]; // two flashes: a slow one, then a quick one
+const FLICKER = [220, 80]; // one flash: Kobalt long, back to amra short, then Kobalt
+
+// TV-style signal glitch on the lockup while it flashes: a little horizontal
+// jitter, a faint red/cyan split and one or two torn slices of the other logo
+interface Glitch {
+  dx: number; // % of the logo's width
+  split: number;
+  slices: { top: number; height: number; dx: number }[]; // % of height / width
+}
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const makeGlitch = (): Glitch => ({
+  dx: rand(-1.5, 1.5),
+  split: rand(0.6, 1.4) * (Math.random() < 0.5 ? -1 : 1),
+  slices: Array.from({ length: Math.random() < 0.5 ? 1 : 2 }, () => ({
+    top: rand(5, 80),
+    height: rand(6, 18),
+    dx: rand(-5, 5),
+  })),
+});
+const GLITCH_TICK = 55; // new glitch frame every ~55ms while flashing
 
 export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
   // rest is amra; hover switches to Kobalt
   const REST = "amra" as const;
   const target: "kobalt" | "amra" = active ? "kobalt" : REST;
   const [logo, setLogo] = useState<"kobalt" | "amra">(target);
+  const [glitch, setGlitch] = useState<Glitch | null>(null);
   const firstRun = useRef(true);
   useEffect(() => {
     if (firstRun.current || reducedMotion) {
       firstRun.current = false;
       setLogo(target);
+      setGlitch(null);
       return undefined;
     }
     // leaving: no flicker, the lockup dissolves back with everything else
     if (target === REST) {
       setLogo(REST);
+      setGlitch(null);
       return undefined;
     }
     const other = REST;
@@ -58,7 +87,13 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       t += ms;
     });
     timers.push(window.setTimeout(() => setLogo(target), t));
-    return () => timers.forEach((x) => window.clearTimeout(x));
+    // the glitch runs for the whole flash, then clears as it settles
+    for (let g = 0; g < t; g += GLITCH_TICK) timers.push(window.setTimeout(() => setGlitch(makeGlitch()), g));
+    timers.push(window.setTimeout(() => setGlitch(null), t));
+    return () => {
+      timers.forEach((x) => window.clearTimeout(x));
+      setGlitch(null);
+    };
   }, [target, reducedMotion]);
 
   const ref = useRef<HTMLDivElement>(null);
@@ -116,20 +151,42 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       ))}
       {/* the lockup sits above both versions, so it can flicker on its own */}
       <div className="pod-card pod-card--logos" aria-hidden="true">
-        {BRANDS.map((b) => (
-          <img
-            key={b.key}
-            className={`pod-logo pod-logo--${b.key}`}
-            src={b.logo}
-            alt=""
-            draggable={false}
-            style={{
-              opacity: logo === b.key ? 1 : 0,
-              // flashes are instant; the return to amra dissolves with the scene
-              transition: target === REST && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
-            }}
-          />
-        ))}
+        <div className="pod-logo-box" style={{ transform: glitch ? `translateX(${glitch.dx}%)` : undefined }}>
+          {glitch && (
+            <>
+              <span className="pod-ghost pod-ghost--r" style={ghostStyle(BRAND_LOGO[logo], glitch.split)} />
+              <span className="pod-ghost pod-ghost--c" style={ghostStyle(BRAND_LOGO[logo], -glitch.split)} />
+            </>
+          )}
+          {BRANDS.map((b) => (
+            <img
+              key={b.key}
+              className="pod-logo"
+              src={b.logo}
+              alt=""
+              draggable={false}
+              style={{
+                opacity: logo === b.key ? 1 : 0,
+                // flashes are instant; the return to amra dissolves with the scene
+                transition: target === REST && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
+              }}
+            />
+          ))}
+          {glitch?.slices.map((sl, i) => (
+            <img
+              key={i}
+              className="pod-logo pod-slice"
+              src={BRAND_LOGO[logo === "kobalt" ? "amra" : "kobalt"]}
+              alt=""
+              draggable={false}
+              style={{
+                clipPath: `inset(${sl.top}% 0 ${Math.max(0, 100 - sl.top - sl.height)}% 0)`,
+                transform: `translateX(${sl.dx}%)`,
+              }}
+            />
+          ))}
+          {glitch && <span className="pod-scan" style={{ top: `${glitch.slices[0].top}%` }} />}
+        </div>
       </div>
       <span className="pod-grain" aria-hidden="true" />
     </div>
