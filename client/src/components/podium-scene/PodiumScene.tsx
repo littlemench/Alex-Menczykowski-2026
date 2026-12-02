@@ -7,9 +7,11 @@ import "./podium-scene.css";
  * The top-left of the Podium side navigation, lockup and all, over a fluid
  * gradient that keeps moving slowly.
  *   rest:   the Kobalt version (K / Podium, olive nav, lime gradient)
- *   active: dissolves to the amra version (orb / Podium, indigo nav,
- *           lavender gradient); the background keeps moving the same way
- *   reduced motion: no drift; the two versions swap without animating
+ *   active: the lockup flickers quickly between the two before settling on
+ *           amra, while the gradient and nav dissolve slowly to the amra
+ *           version (1.4s); the background keeps moving the same way.
+ *           Leaving does the same back to Kobalt.
+ *   reduced motion: no drift or flicker; the two versions swap at once
  *
  * The gradient is the brand's exported gradient, drifting slowly, with three
  * blurred colour fields (primary, dark, light) flowing through the frame on
@@ -27,7 +29,31 @@ export interface PodiumSceneProps {
   reducedMotion?: boolean;
 }
 
+// the lockup's flicker on a change of brand: how long each flash holds (ms),
+// alternating target / previous, ending on the target
+const FLICKER = [70, 60, 90, 50, 110, 70, 140];
+
 export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
+  const target: "kobalt" | "amra" = active ? "amra" : "kobalt";
+  const [logo, setLogo] = useState<"kobalt" | "amra">(target);
+  const firstRun = useRef(true);
+  useEffect(() => {
+    if (firstRun.current || reducedMotion) {
+      firstRun.current = false;
+      setLogo(target);
+      return undefined;
+    }
+    const other = target === "amra" ? "kobalt" : "amra";
+    const timers: number[] = [];
+    let t = 0;
+    FLICKER.forEach((ms, i) => {
+      timers.push(window.setTimeout(() => setLogo(i % 2 === 0 ? target : other), t));
+      t += ms;
+    });
+    timers.push(window.setTimeout(() => setLogo(target), t));
+    return () => timers.forEach((x) => window.clearTimeout(x));
+  }, [target, reducedMotion]);
+
   const ref = useRef<HTMLDivElement>(null);
   // frame radius and shadow in real pixels, scaled as the KOSIGN thumbnail's
   // (1232 units wide), measured rather than left to container units
@@ -62,6 +88,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
         boxShadow: `0 ${32 * k}px ${76 * k}px rgba(0, 0, 0, 0.3), 0 ${4 * k}px ${12 * k}px rgba(0, 0, 0, 0.08)`,
       }}
       data-active={active}
+      data-logo={logo}
       role="img"
       aria-label="Podium: the Kobalt version of the platform's navigation, changing to the amra version"
     >
@@ -76,10 +103,22 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
           </div>
           <div className="pod-card">
             <img className="pod-nav" src={b.nav} alt="" draggable={false} />
-            <img className="pod-logo" src={b.logo} alt="" draggable={false} />
           </div>
         </div>
       ))}
+      {/* the lockup sits above both versions, so it can flicker on its own */}
+      <div className="pod-card pod-card--logos" aria-hidden="true">
+        {BRANDS.map((b) => (
+          <img
+            key={b.key}
+            className="pod-logo"
+            src={b.logo}
+            alt=""
+            draggable={false}
+            style={{ opacity: logo === b.key ? 1 : 0 }}
+          />
+        ))}
+      </div>
       <span className="pod-grain" aria-hidden="true" />
     </div>
     </div>

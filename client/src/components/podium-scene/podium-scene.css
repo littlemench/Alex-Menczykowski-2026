@@ -30,7 +30,8 @@
 .pod-layer {
   position: absolute;
   inset: 0;
-  transition: opacity 700ms ease;
+  /* slow, so the lockup's flicker plays out over it */
+  transition: opacity 1400ms ease-in-out;
 }
 .pod-layer--amra { opacity: 0; }
 .pod--amra .pod-layer--amra { opacity: 1; }
@@ -116,8 +117,12 @@
   height: 100%;
   display: block;
   max-width: none;
-  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 22) color-mix(in srgb, var(--pod-shadow) 22%, transparent));
+  /* subtle lift: a soft neutral shadow plus a faint brand-tinted one */
+  filter:
+    drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0, 0, 0, 0.06))
+    drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 30) color-mix(in srgb, var(--pod-shadow) 26%, transparent));
 }
+.pod-card--logos { z-index: 1; pointer-events: none; }
 .pod-layer--kobalt { --pod-shadow: var(--pod-kobalt-dark); }
 .pod-layer--amra { --pod-shadow: var(--pod-amra-dark); }
 .pod-logo {
