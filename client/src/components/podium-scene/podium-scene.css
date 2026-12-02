@@ -164,7 +164,7 @@
      edge lines up with the nav icons (x 35 in the nav export), and the
      wider orb starts slightly left of them */
   left: calc(var(--ul) * 35 - var(--u) * 118 * var(--pad) / 606);
-  top: calc(var(--ul) * 56);
+  top: calc(var(--ul) * 80); /* centred between the window's top and Clients */
   width: calc(var(--u) * 118);
   height: auto;
   display: block;
