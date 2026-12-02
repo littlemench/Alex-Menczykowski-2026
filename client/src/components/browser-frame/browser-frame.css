@@ -6,11 +6,13 @@
   overflow: hidden;
   border-radius: calc(var(--bf) * 16) calc(var(--bf) * 16) calc(var(--bf) * 24) calc(var(--bf) * 24);
   isolation: isolate;
+  /* room for the top bar, so it sits above the image rather than over it */
+  padding-top: calc(var(--bf) * 40);
 }
 .bf > img,
 .bf > video { display: block; width: 100%; height: auto; }
 
-/* top bar: over the image, blurring what's behind it */
+/* top bar: above the image, white at 10% with a blur behind it */
 .bf-bar {
   position: absolute;
   left: 0;
