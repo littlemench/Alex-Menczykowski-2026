@@ -4,7 +4,7 @@
 
 ## Meta
 
-- **title**: Publishing Data Platform
+- **title**: Podium Platform
 - **subtitle**: [A new generation of data processing tools for the Kobalt music group]
 - **client**: Kobalt Music Group
 - **year**: 2024–Present

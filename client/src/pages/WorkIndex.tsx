@@ -2,13 +2,7 @@ import Layout from "@/components/Layout";
 import AnimatedThumbnail from "@/components/animated-thumbnail/AnimatedThumbnail";
 import KosignSplash from "@/components/kosign-splash/KosignSplash";
 import PortalScreens from "@/components/portal-screens/PortalScreens";
-import ScreenSequence from "@/components/screen-sequence/ScreenSequence";
-
-const PLATFORM_SCREENS = [
-  "/platform/1-period.webp",
-  "/platform/2-schedule.webp",
-  "/platform/3-block.webp",
-];
+import PodiumScene from "@/components/podium-scene/PodiumScene";
 
 export default function WorkIndex() {
   return (
@@ -32,12 +26,10 @@ export default function WorkIndex() {
             </AnimatedThumbnail>
           </div>
 
-          {/* Publishing Data Platform: new client agreement, dissolving Period -> Schedule -> Block creation */}
+          {/* Podium Platform: the Kobalt side nav over a flowing gradient; dissolves to the amra version on hover */}
           <div className="content-width">
-            <AnimatedThumbnail href="/work/platform" label="Publishing Data Platform" touchMode="whileVisible">
-              {({ active, reducedMotion }) => (
-                <ScreenSequence active={active} reducedMotion={reducedMotion} screens={PLATFORM_SCREENS} />
-              )}
+            <AnimatedThumbnail href="/work/platform" label="Podium Platform" touchMode="whileVisible">
+              {({ active, reducedMotion }) => <PodiumScene active={active} reducedMotion={reducedMotion} />}
             </AnimatedThumbnail>
           </div>
         </div>
