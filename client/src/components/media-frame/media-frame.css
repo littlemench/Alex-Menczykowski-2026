@@ -1,0 +1,14 @@
+/* MediaFrame: KOSIGN thumbnail radius and shadow, scaled to the frame's
+   width. --mf is one unit of the thumbnail's 1232px-wide frame. */
+.mf-wrap { container-type: inline-size; }
+.mf {
+  --mf: calc(100cqw / 1232);
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--mf) * 20);
+  box-shadow:
+    0 calc(var(--mf) * 32) calc(var(--mf) * 76) rgba(0, 0, 0, 0.3),
+    0 calc(var(--mf) * 4) calc(var(--mf) * 12) rgba(0, 0, 0, 0.08);
+}
+.mf > img,
+.mf > video { display: block; width: 100%; height: auto; }

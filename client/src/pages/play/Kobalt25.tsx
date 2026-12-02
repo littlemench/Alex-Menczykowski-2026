@@ -1,5 +1,6 @@
 import Layout from "@/components/Layout";
 import { Link } from "wouter";
+import MediaFrame from "@/components/media-frame/MediaFrame";
 
 const gifs = [
   { src: "/kobalt25/Centre.gif", label: "Centre" },
@@ -18,7 +19,11 @@ export default function Kobalt25Project() {
             <p className="lead">And in addition to a merch drop, some internal events, and a few other gifts we also created a simple desktop background generator that meant our teams could apply their own version of the identity.</p>
           </div>
 
-          <img src="/Kobalt25-Hero.jpg" alt="Kobalt25" className="w-full lg:w-[70%] mx-auto h-auto rounded-[2px]" />
+          <div className="content-width mf-wrap">
+            <MediaFrame>
+              <img src="/Kobalt25-Hero.jpg" alt="The Kobalt25 desktop background generator" />
+            </MediaFrame>
+          </div>
 
           <div className="content-width space-y-6">
             <p className="lead">The tool let users choose apply their choice of tones from the Kobalt pallete to one of four templates.</p>
@@ -26,8 +31,10 @@ export default function Kobalt25Project() {
 
           <div className="space-y-16">
             {gifs.map((gif) => (
-              <div key={gif.label} className="space-y-3 content-width">
-                <img src={gif.src} alt={gif.label} className="w-full h-auto rounded-[2px]" />
+              <div key={gif.label} className="space-y-3 content-width mf-wrap">
+                <MediaFrame>
+                  <img src={gif.src} alt={`${gif.label} template`} />
+                </MediaFrame>
                 <span className="label text-muted-foreground">{gif.label}</span>
               </div>
             ))}
