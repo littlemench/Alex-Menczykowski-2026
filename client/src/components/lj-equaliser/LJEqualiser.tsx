@@ -9,21 +9,19 @@ import "./lj-equaliser.css";
  * themselves act as an audio equaliser: each pixel column of each letter
  * shows its own pixels only from the baseline up to a bouncing level, so the
  * letterforms rise and fall column by column. Pixels keep the wordmark's
- * size and colour. Columns switch over in a quick sweep from left to right;
- * on leave they sweep back and the letters re-align. The mark stays as it is.
+ * size and colour. On leave every column fills back up to the full letter at
+ * the same time. The mark stays as it is.
  * Reduced motion: the logo stays still.
  */
 
 const INK = "#1f1f1f";
 const ROWS = LJ.rows;
 const LOGO_W = 0.8; // logo width as a share of the frame
-const SWEEP_MS = 360; // left-to-right switch-over, both ways
-const STEP_MS = 190; // how often the columns pick new levels
+const STEP_MS = 320; // how often the columns pick new levels
 
 interface Col {
   x: number; // left edge, logo units
   word: boolean[]; // row -> filled in the wordmark
-  order: number; // 0..1 across the wordmark, for the sweep
   level: number; // current bar height, rows (float)
   target: number;
   band: number; // 0..1, its place in the "spectrum"
@@ -42,7 +40,7 @@ function buildCols(): Col[] {
       });
       const x = L.x + c * LJ.cell;
       const t = (x - first) / span;
-      cols.push({ x, word, order: t, level: 0, target: 0, band: t });
+      cols.push({ x, word, level: 0, target: 0, band: t });
     }
   });
   return cols;
@@ -58,8 +56,7 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const state = useRef({
     cols: buildCols(),
-    mode: "word" as "word" | "eq",
-    switchAt: 0, // when the current sweep began
+    mode: "word" as "word" | "eq" | "fill",
     raf: 0,
     lastStep: 0,
     size: { w: 0, h: 0, dpr: 1 },
@@ -110,11 +107,8 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
     // the mark, unchanged
     LJ.icon.forEach(([x, y]) => cell(x, y, LJ.iconSize));
     // the wordmark, column by column
-    const progress = (now - s.switchAt) / SWEEP_MS; // sweep position, 0..1+
     s.cols.forEach((col) => {
-      const switched = progress >= col.order;
-      const inEq = s.mode === "eq" ? switched : !switched && s.switchAt > 0;
-      if (!inEq) {
+      if (s.mode === "word") {
         for (let r = 0; r < ROWS; r++) if (col.word[r]) cell(col.x, LJ.top + r * LJ.cell, LJ.cell);
         return;
       }
@@ -127,6 +121,13 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
   // levels: a simple "spectrum" - stronger in the lows, a beat every so often
   function step(now: number) {
     const s = state.current;
+    if (s.mode === "fill") {
+      // leaving: every column fills back up to the full letter together
+      s.cols.forEach((col) => {
+        col.level += (ROWS - col.level) * 0.08;
+      });
+      return;
+    }
     if (now - s.lastStep >= STEP_MS) {
       s.lastStep = now;
       const beat = Math.random() < 0.35 ? 1.15 : 0.7;
@@ -137,7 +138,7 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
       });
     }
     s.cols.forEach((col) => {
-      const rise = col.target > col.level ? 0.22 : 0.07; // smooth attack, slow release
+      const rise = col.target > col.level ? 0.12 : 0.045; // smooth attack, slow release
       col.level += (col.target - col.level) * rise;
     });
   }
@@ -146,31 +147,26 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
     const s = state.current;
     if (reducedMotion) {
       s.mode = "word";
-      s.switchAt = 0;
       draw(performance.now());
       return undefined;
     }
-    const now = performance.now();
     if (active) {
+      if (s.mode === "word") s.cols.forEach((c) => (c.level = ROWS)); // start from the full letters
       s.mode = "eq";
-      s.switchAt = now;
-      s.cols.forEach((c) => {
-        c.level = ROWS; // start from the full letter
-      });
-    } else if (s.mode === "eq") {
-      s.mode = "word";
-      s.switchAt = now; // sweep back to the wordmark
+      s.lastStep = 0;
+    } else if (s.mode !== "word") {
+      s.mode = "fill";
     }
     cancelAnimationFrame(s.raf);
     const tick = (t: number) => {
-      if (s.mode === "eq" || t - s.switchAt < SWEEP_MS + 50) {
-        step(t);
+      if (s.mode === "word") {
         draw(t);
-        s.raf = requestAnimationFrame(tick);
-      } else {
-        s.switchAt = 0;
-        draw(t);
+        return;
       }
+      step(t);
+      if (s.mode === "fill" && s.cols.every((c) => c.level > ROWS - 0.5)) s.mode = "word";
+      draw(t);
+      s.raf = requestAnimationFrame(tick);
     };
     s.raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(s.raf);
