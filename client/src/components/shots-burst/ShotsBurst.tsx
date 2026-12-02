@@ -13,7 +13,7 @@ import "./shots-burst.css";
  * A faint dark wash keeps the logo legible on the paler photos.
  */
 
-const COUNT = 16;
+const COUNT = 17;
 const PHOTOS = Array.from({ length: COUNT }, (_, i) => `/shots/${String(i + 1).padStart(2, "0")}.webp`);
 const FRAME_MS = 120;
 
