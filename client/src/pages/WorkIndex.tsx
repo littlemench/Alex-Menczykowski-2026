@@ -2,7 +2,7 @@ import Layout from "@/components/Layout";
 import AnimatedThumbnail from "@/components/animated-thumbnail/AnimatedThumbnail";
 import KosignSplash from "@/components/kosign-splash/KosignSplash";
 import PortalScreens from "@/components/portal-screens/PortalScreens";
-import PodiumGlitch from "@/components/podium-glitch/PodiumGlitch";
+import PodiumScene from "@/components/podium-scene/PodiumScene";
 
 export default function WorkIndex() {
   return (
@@ -26,10 +26,10 @@ export default function WorkIndex() {
             </AnimatedThumbnail>
           </div>
 
-          {/* Podium Platform: the Kobalt and amra wordmarks flicker like a bad signal over a drifting gradient */}
+          {/* Podium Platform: the Kobalt side nav over a flowing gradient; dissolves to the amra version on hover */}
           <div className="content-width">
             <AnimatedThumbnail href="/work/platform" label="Podium Platform" touchMode="whileVisible" padY={0}>
-              {({ active, reducedMotion }) => <PodiumGlitch active={active} reducedMotion={reducedMotion} />}
+              {({ active, reducedMotion }) => <PodiumScene active={active} reducedMotion={reducedMotion} />}
             </AnimatedThumbnail>
           </div>
         </div>
