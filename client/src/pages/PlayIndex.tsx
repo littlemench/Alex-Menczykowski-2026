@@ -1,6 +1,6 @@
-import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import ShotsBurst from "@/components/shots-burst/ShotsBurst";
+import LJEqualiser from "@/components/lj-equaliser/LJEqualiser";
 import AnimatedThumbnail from "@/components/animated-thumbnail/AnimatedThumbnail";
 import PeelSticker from "@/components/peel-sticker/PeelSticker";
 
@@ -31,25 +31,11 @@ export default function PlayIndex() {
             </AnimatedThumbnail>
           </div>
 
-          {/* List Jockey */}
+          {/* List Jockey: the wordmark's pixels become an equaliser on hover */}
           <div className="content-width">
-            <Link href="/play/listjockey" className="block group">
-              <img src="/Preview-LJ.png" alt="List Jockey" className="w-full h-auto rounded-[2px]" />
-            </Link>
-          </div>
-
-          {/* AI Caddy */}
-          <div className="content-width opacity-60">
-            <div className="cursor-not-allowed">
-              <img src="/Preview-AICaddy.png" alt="AI Caddy" className="w-full h-auto rounded-[2px]" />
-            </div>
-          </div>
-
-          {/* Beeline */}
-          <div className="content-width opacity-60">
-            <div className="cursor-not-allowed">
-              <img src="/Preview-Beeline.png" alt="Beeline" className="w-full h-auto rounded-[2px]" />
-            </div>
+            <AnimatedThumbnail href="/play/listjockey" label="List Jockey" touchMode="whileVisible">
+              {({ active, reducedMotion }) => <LJEqualiser active={active} reducedMotion={reducedMotion} />}
+            </AnimatedThumbnail>
           </div>
         </div>
 
