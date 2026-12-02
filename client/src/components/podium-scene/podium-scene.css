@@ -104,11 +104,14 @@
 
 /* ---------- side nav and lockup
    The card is the app window: the side panel at the left, at the export's
-   width, then white main area running off the right and bottom of the frame. The nav is shown at
-   --un so all five menu items fit. */
+   width, then white main area running off the right and bottom of the
+   frame (cropping the lower menu items). */
 .pod {
-  /* 1 export px of the side nav: 0.44 frame px per unit at a 453px frame */
-  --un: calc(100cqw * 0.44 / 453);
+  /* 1 export px of the side nav: 0.58 frame px per unit at a 453px frame */
+  --un: calc(100cqw * 0.58 / 453);
+  /* the lockup is placed on the earlier 0.44 scale, so it keeps its size
+     and position as the nav grows */
+  --ul: calc(100cqw * 0.44 / 453);
 }
 .pod-card {
   position: absolute;
@@ -140,7 +143,8 @@
 }
 .pod-nav {
   position: absolute;
-  left: 0;
+  /* nudged left so the icons (x 35 in the export) stay under the logo's K */
+  left: calc(var(--ul) * 35 - var(--un) * 35);
   top: 0;
   width: calc(var(--un) * 510);
   height: calc(var(--un) * 662);
@@ -159,8 +163,8 @@
      overlap (they share the same x in both 606px exports); the K's left
      edge lines up with the nav icons (x 35 in the nav export), and the
      wider orb starts slightly left of them */
-  left: calc(var(--un) * 35 - var(--u) * 118 * var(--pad) / 606);
-  top: calc(var(--un) * 56);
+  left: calc(var(--ul) * 35 - var(--u) * 118 * var(--pad) / 606);
+  top: calc(var(--ul) * 56);
   width: calc(var(--u) * 118);
   height: auto;
   display: block;
