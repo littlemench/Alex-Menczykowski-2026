@@ -32,9 +32,9 @@ export default function WorkIndex() {
             </AnimatedThumbnail>
           </div>
 
-          {/* Publishing Data Platform: new client agreement, dissolving Period -> Schedule -> Block creation */}
+          {/* Podium Platform: new client agreement, dissolving Period -> Schedule -> Block creation */}
           <div className="content-width">
-            <AnimatedThumbnail href="/work/platform" label="Publishing Data Platform" touchMode="whileVisible">
+            <AnimatedThumbnail href="/work/platform" label="Podium Platform" touchMode="whileVisible">
               {({ active, reducedMotion }) => (
                 <ScreenSequence active={active} reducedMotion={reducedMotion} screens={PLATFORM_SCREENS} />
               )}
