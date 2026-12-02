@@ -6,11 +6,11 @@ import "./podium-scene.css";
  *
  * The top-left of the Podium side navigation, lockup and all, over a fluid
  * gradient that keeps moving slowly.
- *   rest:   the Kobalt version (K / Podium, olive nav, lime gradient)
- *   active: the lockup flickers between the two a few times before settling on
- *           amra, while the gradient and nav dissolve slowly to the amra
+ *   rest:   the amra version (orb / Podium, indigo nav, lavender gradient)
+ *   active: the lockup flashes twice (slow, then quick) before settling on
+ *           Kobalt, while the gradient and nav dissolve slowly to the Kobalt
  *           version (1.4s); the background keeps moving the same way.
- *           Leaving dissolves straight back to Kobalt, with no flicker.
+ *           Leaving dissolves straight back to amra, with no flash.
  *   reduced motion: no drift or flicker; the two versions swap at once
  *
  * The gradient is the brand's exported gradient, drifting slowly, with three
@@ -34,7 +34,9 @@ export interface PodiumSceneProps {
 const FLICKER = [200, 90, 80, 80]; // two flashes: a slow one, then a quick one
 
 export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
-  const target: "kobalt" | "amra" = active ? "amra" : "kobalt";
+  // rest is amra; hover switches to Kobalt
+  const REST = "amra" as const;
+  const target: "kobalt" | "amra" = active ? "kobalt" : REST;
   const [logo, setLogo] = useState<"kobalt" | "amra">(target);
   const firstRun = useRef(true);
   useEffect(() => {
@@ -44,11 +46,11 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       return undefined;
     }
     // leaving: no flicker, the lockup dissolves back with everything else
-    if (target === "kobalt") {
-      setLogo("kobalt");
+    if (target === REST) {
+      setLogo(REST);
       return undefined;
     }
-    const other = "kobalt";
+    const other = REST;
     const timers: number[] = [];
     let t = 0;
     FLICKER.forEach((ms, i) => {
@@ -86,7 +88,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
     <div className="pod-wrap">
     <div
       ref={ref}
-      className={`pod ${active ? "pod--amra" : ""} ${reducedMotion ? "pod--reduced" : ""}`}
+      className={`pod ${target === "amra" ? "pod--amra" : ""} ${reducedMotion ? "pod--reduced" : ""}`}
       style={{
         borderRadius: `${20 * k}px`,
         // the KOSIGN thumbnail's shadow, exactly
@@ -95,7 +97,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       data-active={active}
       data-logo={logo}
       role="img"
-      aria-label="Podium: the Kobalt version of the platform's navigation, changing to the amra version"
+      aria-label="Podium: the amra version of the platform's navigation, changing to the Kobalt version"
     >
       {BRANDS.map((b) => (
         <div key={b.key} className={`pod-layer pod-layer--${b.key}`}>
@@ -123,8 +125,8 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
             draggable={false}
             style={{
               opacity: logo === b.key ? 1 : 0,
-              // flashes are instant; the return to Kobalt dissolves with the scene
-              transition: target === "kobalt" && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
+              // flashes are instant; the return to amra dissolves with the scene
+              transition: target === REST && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
             }}
           />
         ))}
