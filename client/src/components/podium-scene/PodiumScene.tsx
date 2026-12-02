@@ -117,7 +117,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
         {BRANDS.map((b) => (
           <img
             key={b.key}
-            className="pod-logo"
+            className={`pod-logo pod-logo--${b.key}`}
             src={b.logo}
             alt=""
             draggable={false}
