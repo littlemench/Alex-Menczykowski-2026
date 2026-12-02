@@ -1,0 +1,37 @@
+/* ShotsBurst: framed as the KOSIGN thumbnail (94% of the card, 1232:637);
+   radius and shadow are set inline in measured pixels. */
+.sb-wrap { width: 100%; }
+.sb {
+  position: relative;
+  width: 94%;
+  margin: 0 auto;
+  aspect-ratio: 1232 / 637;
+  overflow: hidden;
+  background: #111;
+  isolation: isolate;
+}
+.sb-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  max-width: none;
+}
+/* keeps the white logo readable on pale skies */
+.sb-wash {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+}
+.sb-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  transform: translate(-50%, -50%);
+  display: block;
+  max-width: none;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.18));
+}
