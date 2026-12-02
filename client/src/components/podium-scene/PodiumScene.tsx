@@ -11,9 +11,10 @@ import "./podium-scene.css";
  *           lavender gradient); the background keeps moving the same way
  *   reduced motion: no drift; the two versions swap without animating
  *
- * The gradient is the brand's exported gradient, drawn twice (once mirrored)
- * with each copy drifting, scaling and turning slowly on its own cycle, so
- * the colour fields flow into each other. Grain sits on top, still.
+ * The gradient is the brand's exported gradient, drifting slowly, with three
+ * blurred colour fields (primary, dark, light) flowing through the frame on
+ * their own cycles, so the visible edges around the card keep changing.
+ * Grain sits on top, still.
  */
 
 const BRANDS = [
@@ -50,7 +51,10 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
         <div key={b.key} className={`ps-layer ps-layer--${b.key}`}>
           <div className="ps-bg" aria-hidden="true">
             <img className="ps-grad ps-grad--a" src={b.grad} alt="" draggable={false} />
-            <img className="ps-grad ps-grad--b" src={b.grad} alt="" draggable={false} />
+            {/* colour fields in the brand palette, flowing through the frame */}
+            <span className="ps-blob ps-blob--primary" />
+            <span className="ps-blob ps-blob--dark" />
+            <span className="ps-blob ps-blob--light" />
           </div>
           <div className="ps-card">
             <img className="ps-nav" src={b.nav} alt="" draggable={false} />
