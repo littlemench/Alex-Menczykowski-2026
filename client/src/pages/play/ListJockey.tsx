@@ -1,6 +1,6 @@
 import Layout from "@/components/Layout";
 import { Link } from "wouter";
-import BrowserFrame from "@/components/browser-frame/BrowserFrame";
+import MediaFrame from "@/components/media-frame/MediaFrame";
 
 export default function ListJockeyProject() {
   return (
@@ -11,10 +11,10 @@ export default function ListJockeyProject() {
             <p className="lead">List Jockey is a product that integrates with the Spotify developer API so the user can curate extended playlists by specifying sections, not songs.</p>
           </div>
 
-          <div className="space-y-3 content-width bf-wrap">
-            <BrowserFrame>
+          <div className="space-y-3 content-width mf-wrap">
+            <MediaFrame>
               <img src="/listjockey/LJ-2.png" alt="Create session" />
-            </BrowserFrame>
+            </MediaFrame>
             <span className="label text-muted-foreground">CREATE SESSION</span>
           </div>
 
@@ -22,10 +22,10 @@ export default function ListJockeyProject() {
             <p className="lead">After naming the session, you can construct multiple sections, setting the duration, intensity and bpm for each.</p>
           </div>
 
-          <div className="content-width bf-wrap">
-            <BrowserFrame>
+          <div className="content-width mf-wrap">
+            <MediaFrame>
               <img src="/listjockey/LJ-3.png" alt="Shape a section" />
-            </BrowserFrame>
+            </MediaFrame>
           </div>
 
           <div className="content-width space-y-6">
@@ -33,20 +33,20 @@ export default function ListJockeyProject() {
           </div>
 
           <div className="space-y-16">
-            <div className="content-width bf-wrap">
-              <BrowserFrame>
+            <div className="content-width mf-wrap">
+              <MediaFrame>
                 <img src="/listjockey/LJ-4.png" alt="Shape a section" />
-              </BrowserFrame>
+              </MediaFrame>
             </div>
-            <div className="content-width bf-wrap">
-              <BrowserFrame>
+            <div className="content-width mf-wrap">
+              <MediaFrame>
                 <img src="/listjockey/LJ-5.png" alt="Shape a section" />
-              </BrowserFrame>
+              </MediaFrame>
             </div>
-            <div className="content-width bf-wrap">
-              <BrowserFrame>
+            <div className="content-width mf-wrap">
+              <MediaFrame>
                 <img src="/listjockey/LJ-6.png" alt="The finished arc" />
-              </BrowserFrame>
+              </MediaFrame>
             </div>
           </div>
 
