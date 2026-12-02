@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { LJ } from "./lj-logo-data";
 import "./lj-equaliser.css";
 
@@ -18,7 +18,7 @@ const INK = "#1f1f1f";
 const ROWS = LJ.rows;
 const LOGO_W = 0.8; // logo width as a share of the frame
 const SWEEP_MS = 360; // left-to-right switch-over, both ways
-const STEP_MS = 85; // how often the bars pick new levels
+const STEP_MS = 190; // how often the columns pick new levels
 
 interface Col {
   x: number; // left edge, logo units
@@ -56,7 +56,6 @@ export interface LJEqualiserProps {
 export default function LJEqualiser({ active, reducedMotion = false }: LJEqualiserProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [k, setK] = useState(0.37);
   const state = useRef({
     cols: buildCols(),
     mode: "word" as "word" | "eq",
@@ -75,7 +74,6 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = el.clientWidth;
       const h = el.clientHeight;
-      setK(w / 1232);
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       state.current.size = { w, h, dpr };
@@ -131,14 +129,15 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
     const s = state.current;
     if (now - s.lastStep >= STEP_MS) {
       s.lastStep = now;
-      const beat = Math.random() < 0.3 ? 1.1 : 0.8;
+      const beat = Math.random() < 0.35 ? 1.15 : 0.7;
       s.cols.forEach((col) => {
-        const shape = 0.95 - col.band * 0.45 + Math.sin(col.band * 11 + now / 420) * 0.12;
-        col.target = Math.min(ROWS, Math.max(1, ROWS * shape * beat * (0.55 + Math.random() * 0.6)));
+        // a rolling wave across the letters plus plenty of per-column spread
+        const wave = 0.55 + Math.sin(col.band * 9 + now / 650) * 0.3;
+        col.target = Math.min(ROWS, Math.max(1, ROWS * beat * (wave * 0.5 + Math.random() * 0.75)));
       });
     }
     s.cols.forEach((col) => {
-      const rise = col.target > col.level ? 0.55 : 0.18; // quick attack, slower release
+      const rise = col.target > col.level ? 0.22 : 0.07; // smooth attack, slow release
       col.level += (col.target - col.level) * rise;
     });
   }
@@ -184,10 +183,6 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
         ref={frameRef}
         className="lje"
         data-mode={active && !reducedMotion ? "eq" : "word"}
-        style={{
-          borderRadius: `${20 * k}px`,
-          boxShadow: `0 ${32 * k}px ${76 * k}px rgba(0, 0, 0, 0.3), 0 ${4 * k}px ${12 * k}px rgba(0, 0, 0, 0.08)`,
-        }}
       >
         <canvas ref={canvasRef} className="lje-canvas" role="img" aria-label="List Jockey" />
       </div>
