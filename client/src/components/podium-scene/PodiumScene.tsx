@@ -7,7 +7,7 @@ import "./podium-scene.css";
  * The top-left of the Podium side navigation, lockup and all, over a fluid
  * gradient that keeps moving slowly.
  *   rest:   the Kobalt version (K / Podium, olive nav, lime gradient)
- *   active: the lockup flickers quickly between the two before settling on
+ *   active: the lockup flickers between the two a few times before settling on
  *           amra, while the gradient and nav dissolve slowly to the amra
  *           version (1.4s); the background keeps moving the same way.
  *           Leaving does the same back to Kobalt.
@@ -31,7 +31,7 @@ export interface PodiumSceneProps {
 
 // the lockup's flicker on a change of brand: how long each flash holds (ms),
 // alternating target / previous, ending on the target
-const FLICKER = [70, 60, 90, 50, 110, 70, 140];
+const FLICKER = [100, 90, 120, 160];
 
 export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
   const target: "kobalt" | "amra" = active ? "amra" : "kobalt";
