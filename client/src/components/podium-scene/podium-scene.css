@@ -103,8 +103,9 @@
 }
 
 /* ---------- side nav and lockup
-   The card is the app window: the side nav at the left, then white main
-   area running off the right and bottom of the frame. The nav is shown at
+   The card is the app window: the side panel at the left (widened so the
+   white main area to its right is half what it was), then white main area
+   running off the right and bottom of the frame. The nav is shown at
    --un (smaller than the lockup's --u) so all five menu items fit; the
    lockup keeps its size. */
 .pod {
@@ -126,11 +127,23 @@
     0 calc(var(--un) * 4) calc(var(--un) * 12) rgba(0, 0, 0, 0.06),
     0 calc(var(--un) * 20) calc(var(--un) * 60) color-mix(in srgb, var(--pod-shadow) 26%, transparent);
 }
+/* the side panel, widened to take half of the main area's white space;
+   the nav export (divider trimmed) sits at its left */
+.pod-side {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--un) * 256 + 43.5cqw);
+  background: #fafafa;
+  border-right: 1px solid #ededed;
+  border-top-left-radius: inherit;
+}
 .pod-nav {
   position: absolute;
   left: 0;
   top: 0;
-  width: calc(var(--un) * 512);
+  width: calc(var(--un) * 510);
   height: calc(var(--un) * 662);
   display: block;
   max-width: none;
@@ -141,7 +154,7 @@
 .pod-logo {
   position: absolute;
   left: calc(var(--un) * 35);
-  top: calc(var(--un) * 36);
+  top: calc(var(--un) * 50);
   width: calc(var(--u) * 157);
   height: auto;
   display: block;

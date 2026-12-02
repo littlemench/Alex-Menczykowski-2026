@@ -107,6 +107,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
             <span className="pod-blob pod-blob--light" />
           </div>
           <div className="pod-card">
+            <span className="pod-side" />
             <img className="pod-nav" src={b.nav} alt="" draggable={false} />
           </div>
         </div>
