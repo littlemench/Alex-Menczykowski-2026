@@ -28,7 +28,7 @@ export default function WorkIndex() {
 
           {/* Podium Platform: the Kobalt side nav over a flowing gradient; dissolves to the amra version on hover */}
           <div className="content-width">
-            <AnimatedThumbnail href="/work/platform" label="Podium Platform" touchMode="whileVisible" padY={0}>
+            <AnimatedThumbnail href="/work/platform" label="Podium Platform" touchMode="whileVisible">
               {({ active, reducedMotion }) => <PodiumScene active={active} reducedMotion={reducedMotion} />}
             </AnimatedThumbnail>
           </div>

@@ -1,13 +1,22 @@
 /* PodiumScene. Card geometry is in the side-nav export's px (512 x 662),
    placed as in the reference crops: the card enters at the left, about 13%
-   in and 11% down, and runs off the right and bottom of the frame. */
+   in and 11% down, and runs off the right and bottom of the frame.
+   Note: --k resolves against .ps-wrap, --u against .ps (both containers). */
 
+/* framed like the KOSIGN thumbnail: 94% of the card, same proportions,
+   radius and shadow (KosignSplash, in its 1232 x 637 units) */
+.ps-wrap { width: 100%; container-type: inline-size; }
 .ps {
+  --k: calc(94cqw / 1232); /* 1 KOSIGN unit, in this frame */
   position: relative;
-  width: 100%;
-  aspect-ratio: 482 / 354;
+  width: 94%;
+  margin: 0 auto;
+  aspect-ratio: 1232 / 637;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: calc(var(--k) * 20);
+  box-shadow:
+    0 calc(var(--k) * 32) calc(var(--k) * 76) rgba(0, 0, 0, 0.3),
+    0 calc(var(--k) * 4) calc(var(--k) * 12) rgba(0, 0, 0, 0.08);
   /* brand palette */
   --ps-grey: #f5f5f5;
   --ps-kobalt: #cdd07f;
@@ -17,8 +26,9 @@
   background: var(--ps-grey);
   container-type: inline-size;
   isolation: isolate;
-  /* 1 export px of the side nav, in this frame (card shown at 458/512) */
-  --u: calc(100cqw * 458 / 512 / 482);
+  /* 1 export px of the side nav, in this frame (scale taken from the
+     reference crops: the card shown at 0.54 of a 291px-wide frame) */
+  --u: calc(100cqw * 0.54 / 291);
 }
 
 .ps-layer {

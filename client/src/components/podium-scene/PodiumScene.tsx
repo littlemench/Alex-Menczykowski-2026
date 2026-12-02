@@ -40,6 +40,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
   }, [reducedMotion]);
 
   return (
+    <div className="ps-wrap">
     <div
       ref={ref}
       className={`ps ${active ? "ps--amra" : ""} ${reducedMotion ? "ps--reduced" : ""}`}
@@ -63,6 +64,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
         </div>
       ))}
       <span className="ps-grain" aria-hidden="true" />
+    </div>
     </div>
   );
 }
