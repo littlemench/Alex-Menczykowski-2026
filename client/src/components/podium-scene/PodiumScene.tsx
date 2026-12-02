@@ -31,7 +31,7 @@ export interface PodiumSceneProps {
 
 // the lockup's flicker on a change of brand: how long each flash holds (ms),
 // alternating target / previous, ending on the target
-const FLICKER = [200, 90, 80, 80]; // two flashes: a slow one, then a quick one
+const FLICKER = [220, 80]; // one flash: Kobalt long, back to amra short, then Kobalt
 
 export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
   // rest is amra; hover switches to Kobalt
