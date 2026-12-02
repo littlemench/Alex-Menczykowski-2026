@@ -16,7 +16,7 @@
   /* brand palette */
   --pod-grey: #f5f5f5;
   --pod-kobalt: #cdd07f;
-  --pod-kobalt-dark: #787a43;
+  --pod-kobalt-dark: #adaf54; /* lighter than the brand dark #787A43, for the gradient */
   --pod-amra: #acafff;
   --pod-amra-dark: #464999;
   background: var(--pod-grey);
