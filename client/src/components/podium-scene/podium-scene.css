@@ -147,16 +147,17 @@
   max-width: none;
 }
 .pod-card--logos { z-index: 1; pointer-events: none; }
-.pod-logo--kobalt { --pad: 21; } /* px before the K, in the 606px export */
-.pod-logo--amra { --pad: 3; } /* px before the orb */
+.pod-logo { --pad: 21; } /* px before the K, in the 606px exports */
 .pod-layer--kobalt { --pod-shadow: var(--pod-kobalt-dark); }
 .pod-layer--amra { --pod-shadow: var(--pod-amra-dark); }
 .pod-logo {
   position: absolute;
   /* a little smaller than before, centred in the space above Clients, so it
      has more room above and below */
-  /* the mark's left edge lines up with the nav icons (x 35 in the nav
-     export): each logo PNG has its own padding before the mark */
+  /* both logos sit in exactly the same place, so the slash and "Podium"
+     overlap (they share the same x in both 606px exports); the K's left
+     edge lines up with the nav icons (x 35 in the nav export), and the
+     wider orb starts slightly left of them */
   left: calc(var(--un) * 35 - var(--u) * 118 * var(--pad) / 606);
   top: calc(var(--un) * 56);
   width: calc(var(--u) * 118);
