@@ -112,8 +112,9 @@
 }
 .pod-card {
   position: absolute;
-  left: 13%;
-  top: 11%;
+  /* the same gap above and to the left (cqw = the frame's width) */
+  left: 8.8cqw;
+  top: 8.8cqw;
   right: -4%;
   bottom: -6%;
   border-top-left-radius: calc(var(--un) * 24);
