@@ -103,11 +103,9 @@
 }
 
 /* ---------- side nav and lockup
-   The card is the app window: the side panel at the left (widened so the
-   white main area to its right is half what it was), then white main area
-   running off the right and bottom of the frame. The nav is shown at
-   --un (smaller than the lockup's --u) so all five menu items fit; the
-   lockup keeps its size. */
+   The card is the app window: the side panel at the left, at the export's
+   width, then white main area running off the right and bottom of the frame. The nav is shown at
+   --un so all five menu items fit. */
 .pod {
   /* 1 export px of the side nav: 0.44 frame px per unit at a 453px frame */
   --un: calc(100cqw * 0.44 / 453);
@@ -127,14 +125,14 @@
     0 calc(var(--un) * 4) calc(var(--un) * 12) rgba(0, 0, 0, 0.06),
     0 calc(var(--un) * 20) calc(var(--un) * 60) color-mix(in srgb, var(--pod-shadow) 26%, transparent);
 }
-/* the side panel, widened to take half of the main area's white space;
-   the nav export (divider trimmed) sits at its left */
+/* the side panel at the export's width, drawn in CSS so it runs the full
+   height; the nav export (divider trimmed) sits on it */
 .pod-side {
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: calc(var(--un) * 256 + 43.5cqw);
+  width: calc(var(--un) * 512);
   background: #fafafa;
   border-right: 1px solid #ededed;
   border-top-left-radius: inherit;
@@ -153,9 +151,11 @@
 .pod-layer--amra { --pod-shadow: var(--pod-amra-dark); }
 .pod-logo {
   position: absolute;
+  /* a little smaller than before, centred in the space above Clients, so it
+     has more room above and below */
   left: calc(var(--un) * 35);
-  top: calc(var(--un) * 50);
-  width: calc(var(--u) * 157);
+  top: calc(var(--un) * 56);
+  width: calc(var(--u) * 118);
   height: auto;
   display: block;
   max-width: none;
