@@ -10,7 +10,7 @@ import "./podium-scene.css";
  *   active: the lockup flickers between the two a few times before settling on
  *           amra, while the gradient and nav dissolve slowly to the amra
  *           version (1.4s); the background keeps moving the same way.
- *           Leaving does the same back to Kobalt.
+ *           Leaving dissolves straight back to Kobalt, with no flicker.
  *   reduced motion: no drift or flicker; the two versions swap at once
  *
  * The gradient is the brand's exported gradient, drifting slowly, with three
@@ -43,7 +43,12 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       setLogo(target);
       return undefined;
     }
-    const other = target === "amra" ? "kobalt" : "amra";
+    // leaving: no flicker, the lockup dissolves back with everything else
+    if (target === "kobalt") {
+      setLogo("kobalt");
+      return undefined;
+    }
+    const other = "kobalt";
     const timers: number[] = [];
     let t = 0;
     FLICKER.forEach((ms, i) => {
@@ -115,7 +120,11 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
             src={b.logo}
             alt=""
             draggable={false}
-            style={{ opacity: logo === b.key ? 1 : 0 }}
+            style={{
+              opacity: logo === b.key ? 1 : 0,
+              // flashes are instant; the return to Kobalt dissolves with the scene
+              transition: target === "kobalt" && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
+            }}
           />
         ))}
       </div>
