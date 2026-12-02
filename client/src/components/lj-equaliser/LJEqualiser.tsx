@@ -5,12 +5,12 @@ import "./lj-equaliser.css";
 /**
  * LJEqualiser: List Jockey thumbnail.
  *
- * The List Jockey logo drawn as pixels on a canvas. On hover the wordmark's
- * pixels become an audio equaliser: every pixel column of every letter is a
- * bar, bouncing from the baseline, with the same pixel size and colour, and
- * a peak pixel that falls back slowly. Columns switch over in a quick sweep
- * from left to right. On leave they sweep back and re-align to the
- * wordmark. The mark (left) stays as it is.
+ * The List Jockey logo drawn as pixels on a canvas. On hover the letters
+ * themselves act as an audio equaliser: each pixel column of each letter
+ * shows its own pixels only from the baseline up to a bouncing level, so the
+ * letterforms rise and fall column by column. Pixels keep the wordmark's
+ * size and colour. Columns switch over in a quick sweep from left to right;
+ * on leave they sweep back and the letters re-align. The mark stays as it is.
  * Reduced motion: the logo stays still.
  */
 
@@ -26,7 +26,6 @@ interface Col {
   order: number; // 0..1 across the wordmark, for the sweep
   level: number; // current bar height, rows (float)
   target: number;
-  peak: number;
   band: number; // 0..1, its place in the "spectrum"
 }
 
@@ -43,7 +42,7 @@ function buildCols(): Col[] {
       });
       const x = L.x + c * LJ.cell;
       const t = (x - first) / span;
-      cols.push({ x, word, order: t, level: 0, target: 0, peak: 0, band: t });
+      cols.push({ x, word, order: t, level: 0, target: 0, band: t });
     }
   });
   return cols;
@@ -121,11 +120,9 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
         for (let r = 0; r < ROWS; r++) if (col.word[r]) cell(col.x, LJ.top + r * LJ.cell, LJ.cell);
         return;
       }
-      const n = Math.max(1, Math.round(col.level));
-      const inset = LJ.cell * 0.09; // LED gaps while it's an equaliser
-      for (let i = 0; i < n; i++) cell(col.x, LJ.top + (ROWS - 1 - i) * LJ.cell, LJ.cell, inset);
-      const pk = Math.round(col.peak);
-      if (pk > n) cell(col.x, LJ.top + (ROWS - pk) * LJ.cell, LJ.cell, inset);
+      // the letter's own pixels, shown from the baseline up to the level
+      const from = ROWS - Math.max(1, Math.round(col.level));
+      for (let r = from; r < ROWS; r++) if (col.word[r]) cell(col.x, LJ.top + r * LJ.cell, LJ.cell);
     });
   }
 
@@ -143,7 +140,6 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
     s.cols.forEach((col) => {
       const rise = col.target > col.level ? 0.55 : 0.18; // quick attack, slower release
       col.level += (col.target - col.level) * rise;
-      col.peak = Math.max(col.level, col.peak - 0.12);
     });
   }
 
@@ -160,8 +156,7 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
       s.mode = "eq";
       s.switchAt = now;
       s.cols.forEach((c) => {
-        c.level = c.word.filter(Boolean).length; // start from the letter's own height
-        c.peak = c.level;
+        c.level = ROWS; // start from the full letter
       });
     } else if (s.mode === "eq") {
       s.mode = "word";
