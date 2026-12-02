@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { LJ } from "./lj-logo-data";
+import { LJ, LJ_EQ } from "./lj-logo-data";
 import "./lj-equaliser.css";
 
 /**
@@ -8,19 +8,21 @@ import "./lj-equaliser.css";
  * The List Jockey logo drawn as pixels on a canvas. On hover the letters
  * themselves act as an audio equaliser: each pixel column of each letter
  * shows its own pixels only from the baseline up to a bouncing level, so the
- * letterforms rise and fall column by column. Pixels keep the wordmark's
- * size and colour. On leave every column fills back up to the full letter at
+ * letterforms rise and fall column by column. While it plays the letters are
+ * drawn on bigger blocks (13.3px, so the L's stem is two blocks wide); at
+ * rest they're the exact wordmark. On leave every column fills back up to the full letter at
  * the same time. The mark stays as it is.
  * Reduced motion: the logo stays still.
  */
 
 const INK = "#1f1f1f";
-const ROWS = LJ.rows;
+const ROWS = LJ_EQ.rows; // equaliser rows (bigger blocks)
 const LOGO_W = 0.8; // logo width as a share of the frame
 const STEP_MS = 320; // how often the columns pick new levels
 
 interface Col {
   x: number; // left edge, logo units
+  w: number; // block width
   word: boolean[]; // row -> filled in the wordmark
   level: number; // current bar height, rows (float)
   target: number;
@@ -29,18 +31,18 @@ interface Col {
 
 function buildCols(): Col[] {
   const cols: Col[] = [];
-  const first = LJ.letters[0].x;
-  const last = LJ.letters[LJ.letters.length - 1];
-  const span = last.x + last.cols * LJ.cell - first;
-  LJ.letters.forEach((L) => {
+  const first = LJ_EQ.letters[0].x;
+  const last = LJ_EQ.letters[LJ_EQ.letters.length - 1];
+  const span = last.x + last.cols * last.bw - first;
+  LJ_EQ.letters.forEach((L) => {
     for (let c = 0; c < L.cols; c++) {
       const word = Array(ROWS).fill(false);
       L.cells.forEach(([cc, r]) => {
         if (cc === c) word[r] = true;
       });
-      const x = L.x + c * LJ.cell;
+      const x = L.x + c * L.bw;
       const t = (x - first) / span;
-      cols.push({ x, word, level: 0, target: 0, band: t });
+      cols.push({ x, w: L.bw, word, level: 0, target: 0, band: t });
     }
   });
   return cols;
@@ -106,15 +108,24 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
     };
     // the mark, unchanged
     LJ.icon.forEach(([x, y]) => cell(x, y, LJ.iconSize));
-    // the wordmark, column by column
+    // the wordmark: exact at rest; on the equaliser's bigger blocks while it plays
+    if (s.mode === "word") {
+      LJ.letters.forEach((L) =>
+        L.cells.forEach(([c, r]) => cell(L.x + c * LJ.cell, LJ.top + r * LJ.cell, LJ.cell))
+      );
+      return;
+    }
+    const B = LJ_EQ.block;
     s.cols.forEach((col) => {
-      if (s.mode === "word") {
-        for (let r = 0; r < ROWS; r++) if (col.word[r]) cell(col.x, LJ.top + r * LJ.cell, LJ.cell);
-        return;
-      }
-      // the letter's own pixels, shown from the baseline up to the level
+      // the letter's own blocks, shown from the baseline up to the level
       const from = ROWS - Math.max(1, Math.round(col.level));
-      for (let r = from; r < ROWS; r++) if (col.word[r]) cell(col.x, LJ.top + r * LJ.cell, LJ.cell);
+      for (let r = from; r < ROWS; r++) {
+        if (!col.word[r]) continue;
+        const y = LJ_EQ.top + r * B;
+        const x0 = px(col.x), x1 = px(col.x + col.w);
+        const y0 = py(y), y1 = py(y + B);
+        ctx.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+      }
     });
   }
 
