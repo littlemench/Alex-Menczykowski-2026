@@ -13,7 +13,7 @@ const PAGE_THEMES: { match: string; bg: string; fg: string }[] = [
   { match: "/work/portal", bg: "#E6E8BF", fg: DARK_GREY },    // Kobalt Client Portal (#CDD07F, 50% lighter)
   { match: "/work/podium", bg: "#F7F6F6", fg: DARK_GREY },    // Podium Platform (page not built yet)
   { match: "/work/nexus-black", bg: "#000000", fg: WHITE },   // Nexus Black
-  { match: "/play/kobalt25", bg: "#000000", fg: WHITE },      // Kobalt25
+  { match: "/play/kobalt25", bg: "#141414", fg: WHITE },      // Kobalt25: near-black grey
   { match: "/play/listjockey", bg: "#1F1F1F", fg: WHITE },    // List Jockey charcoal
 ];
 
