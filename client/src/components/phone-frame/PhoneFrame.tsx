@@ -7,8 +7,8 @@ import "./phone-frame.css";
  *   <PhoneFrame src="/portal/home.png" alt="Portal home" style={{ width: 240 }} />
  *
  * Size it with width (any CSS length); everything else scales with it.
- * Screens fill the display edge to edge, top included (no Dynamic Island,
- * no cropped status bar). Pass `children` instead of `src` for live content.
+ * Screens fill the display edge to edge, top included, with the Dynamic
+ * Island over the status bar. Pass `children` instead of `src` for live content.
  */
 export interface PhoneFrameProps {
   src?: string;
@@ -43,6 +43,7 @@ export default function PhoneFrame({
         <span className="pf-btn pf-btn--power" />
         <div className="pf-screen" style={{ aspectRatio: String(screenAspect) }}>
           {src ? <img src={src} alt={alt} draggable={false} /> : children}
+          <span className="pf-island" aria-hidden="true" />
         </div>
       </div>
     </div>
