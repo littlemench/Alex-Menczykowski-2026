@@ -211,3 +211,15 @@
 .pod--reduced .pod-grad,
 .pod--reduced .pod-blob { animation: none; }
 .pod--reduced .pod-layer { transition: none; }
+
+/* ---------- plain: the card alone on the page, no gradient or frame. The
+   right and bottom edges fade out to the page colour (whatever it is), as
+   the Portal's tab bar close-up fades at the top. */
+.pod--plain {
+  width: 100%;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%), linear-gradient(to bottom, #000 62%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 68%, transparent 100%), linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-composite: intersect;
+}

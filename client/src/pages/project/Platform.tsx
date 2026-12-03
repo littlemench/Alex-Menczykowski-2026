@@ -1,6 +1,8 @@
 import Layout from "@/components/Layout";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import ProofPoints from "@/components/ProofPoints";
+import PodiumLockup from "@/components/podium-lockup/PodiumLockup";
+import PodiumAgreements from "@/components/podium-agreements/PodiumAgreements";
 import { Link } from "wouter";
 import { sections, proofPointSections, carousel1Slides, carousel2Slides, carousel3Slides } from "@/content/platform.content";
 
@@ -23,6 +25,11 @@ export default function PlatformProject() {
             <h2>Context</h2>
             {sections.context.map((p, i) => <p key={i}>{p}</p>)}
           </section>
+
+          {/* One platform, two brands: the nav dissolves between amra and Kobalt */}
+          <figure className="media-width">
+            <PodiumLockup />
+          </figure>
 
           {/* The real problem */}
           <section className="space-y-6 content-width">
@@ -47,6 +54,11 @@ export default function PlatformProject() {
               {sections.strategyDecisions.map((d, i) => <li key={i}>{d}</li>)}
             </ul>
           </section>
+
+          {/* Agreements: create from a template, then define a block's territories */}
+          <figure className="media-width">
+            <PodiumAgreements />
+          </figure>
 
           {/* Proof points */}
           <section className="space-y-6 content-width">
