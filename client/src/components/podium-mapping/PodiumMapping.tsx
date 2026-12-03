@@ -12,19 +12,24 @@ import "./podium-mapping.css";
  *   The page scrolls back up and one more writer is selected. After a moment
  *   it dissolves back to the start, pauses, and plays again while in view.
  *
- * Built from the 2x exports (2560 x 1664); positions are their px via --u.
- * The writers page is the export extended with the Unmapped writers section.
+ * Built from the 2x exports (2220 wide); the frame is 16:9 (2220 x 1249) and
+ * the writers page scrolls within it. Positions are export px via --u. As a
+ * writer leaves Unmapped writers, an empty Unmap writer slot is left behind.
  */
 
 const D = "/podium/mapping";
-const SCROLL = 2028 - 1664; // down to the bottom of Unmapped writers
+const W = 2220;
+const H = 1249; // 16:9
+const PAGE = 2014; // the writers page
+const SCROLL = PAGE - H; // down to the bottom of Unmapped writers
+const SCROLL_UP = 300;
 const CARD = { w: 482, h: 143 }; // writer card crop (2px margin round the card)
 
 type Drag = { from: [number, number]; to: [number, number] };
 const DRAGS: Drag[] = [
-  { from: [174, 1619], to: [682, 1167] }, // unmapped 1 -> row 3, slot 2
-  { from: [1190, 1619], to: [1190, 791] }, // unmapped 3 -> row 1, slot 3
-  { from: [682, 1807], to: [682, 979] }, // unmapped 5 -> row 2, slot 2 (selected)
+  { from: [174, 1618], to: [682, 1166] }, // unmapped 1 -> row 3, slot 2
+  { from: [1190, 1618], to: [1190, 790] }, // unmapped 2 -> row 1, slot 3
+  { from: [174, 1782], to: [682, 978] }, // unmapped 3 -> row 2, slot 2 (selected)
 ];
 
 const STEPS = [
@@ -112,7 +117,8 @@ export default function PodiumMapping() {
   const is = (s: Step) => n === at(s);
   const reset = is("reset");
   const show = (s: Step): CSSProperties => ({ opacity: from(s) && !reset ? 1 : 0 });
-  const scroll = from("scrollUp") ? 0 : from("scrollDown") ? SCROLL : 0;
+  // back up far enough to see all three mapped rows (the frame is 16:9)
+  const scroll = from("scrollUp") ? SCROLL_UP : from("scrollDown") ? SCROLL : 0;
 
   // each dragged card: rest -> lifted -> carried to its slot -> dropped
   const dragStyle = (d: Drag, i: number): CSSProperties => {
@@ -153,11 +159,11 @@ export default function PodiumMapping() {
         <img className="pmap-full" src={`${D}/works.webp`} alt="" draggable={false} />
         {[0, 1, 2].map((i) => (
           <img key={i} className="pmap-abs pmap-fade" src={`${D}/work-sel-${i + 1}.webp`} alt="" draggable={false}
-            style={{ ...box(168 + 508 * i, 436, 494, 1228), ...show(`inc${i + 1}` as Step) }} />
+            style={{ ...box(168 + 508 * i, 436, 494, H - 436), ...show(`inc${i + 1}` as Step) }} />
         ))}
         <img className="pmap-abs pmap-fade" src={`${D}/btn-writer-mapping.webp`} alt="" draggable={false} style={{ ...box(1875, 272, 307, 80), ...show("inc1") }} />
         {[0, 1, 2].map((i) => (
-          <Press key={i} b={[192 + 508 * i, 556, 638 + 508 * i, 620]} on={is(`inc${i + 1}Press` as Step)} />
+          <Press key={i} b={[186 + 508 * i, 556, 644 + 508 * i, 620]} on={is(`inc${i + 1}Press` as Step)} />
         ))}
         <Press b={[1883, 280, 2174, 344]} on={is("wmPress")} />
       </div>
@@ -165,12 +171,15 @@ export default function PodiumMapping() {
       {/* writers: dissolves in over the works */}
       <div className="pmap-layer pmap-writers" style={{ opacity: from("writers") && !reset ? 1 : 0 }}>
         <div className="pmap-page" style={{ transform: `translateY(${u(-scroll)})` }}>
-          <img className="pmap-abs" src={`${D}/writers.webp`} alt="" draggable={false} style={box(0, 0, 2560, 2028)} />
+          <img className="pmap-abs" src={`${D}/writers.webp`} alt="" draggable={false} style={box(0, 0, W, PAGE)} />
           {DRAGS.map((d, i) => (
-            <span key={`slot${i}`} className={`pmap-slot ${slotLit(i) ? "pmap-slot--lit" : ""}`} style={box(d.to[0] + 2, d.to[1] + 2, 478, 139)} />
+            <img key={`gap${i}`} className="pmap-abs" src={`${D}/unmap-slot.webp`} alt="" draggable={false} style={{ ...box(d.from[0], d.from[1], CARD.w, CARD.h), zIndex: 1 }} />
           ))}
-          <img className="pmap-abs pmap-fade" src={`${D}/writer-card-purple-3.webp`} alt="" draggable={false} style={{ ...box(174, 1167, CARD.w, CARD.h), opacity: from("radio") ? 1 : 0, zIndex: 3 }} />
-          <Press b={[190, 1184, 216, 1210]} on={is("radioPress")} round={13} />
+          {DRAGS.map((d, i) => (
+            <span key={`slot${i}`} className={`pmap-slot ${slotLit(i) ? "pmap-slot--lit" : ""}`} style={box(d.to[0] + 2, d.to[1] + 2, 478, 140)} />
+          ))}
+          <img className="pmap-abs pmap-fade" src={`${D}/writer-card-purple-3.webp`} alt="" draggable={false} style={{ ...box(174, 1166, CARD.w, CARD.h), opacity: from("radio") ? 1 : 0, zIndex: 3 }} />
+          <Press b={[190, 1183, 218, 1211]} on={is("radioPress")} round={14} />
           {DRAGS.map((d, i) => (
             <span key={`card${i}`} className="pmap-drag" style={dragStyle(d, i)}>
               <img src={`${D}/writer-card.webp`} alt="" draggable={false} />
@@ -178,7 +187,7 @@ export default function PodiumMapping() {
             </span>
           ))}
         </div>
-        <img className="pmap-abs" src={`${D}/sidebar.webp`} alt="" draggable={false} style={{ ...box(0, 0, 96, 1664), zIndex: 10 }} />
+        <img className="pmap-abs" src={`${D}/sidebar.webp`} alt="" draggable={false} style={{ ...box(0, 0, 96, H), zIndex: 10 }} />
       </div>
     </div>
   );
