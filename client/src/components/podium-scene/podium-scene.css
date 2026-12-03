@@ -6,6 +6,7 @@
 /* framed like the KOSIGN thumbnail: 94% of the card, same proportions,
    radius and shadow (KosignSplash, in its 1232 x 637 units) */
 .pod-wrap { width: 100%; container-type: inline-size; }
+.pod-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
 .pod {
   position: relative;
   width: 94%;

@@ -137,6 +137,10 @@ export default function PodiumScene({ active, reducedMotion = false, plain = fal
       role="img"
       aria-label="Podium: the amra version of the platform's navigation, changing to the Kobalt version"
     >
+      {/* Safari drops an overflow:hidden radius when animated, blurred layers
+          sit inside it; this inner clip keeps the corners round without
+          clipping the frame's shadow */}
+      <div className="pod-clip" style={plain ? undefined : { clipPath: `inset(0 round ${20 * k}px)`, WebkitClipPath: `inset(0 round ${20 * k}px)` }}>
       {BRANDS.map((b) => (
         <div key={b.key} className={`pod-layer pod-layer--${b.key}`}>
           {!plain && <div className="pod-bg" aria-hidden="true">
@@ -192,6 +196,7 @@ export default function PodiumScene({ active, reducedMotion = false, plain = fal
         </div>
       </div>
       {!plain && <span className="pod-grain" aria-hidden="true" />}
+      </div>
     </div>
     </div>
   );
