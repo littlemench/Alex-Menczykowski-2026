@@ -14,6 +14,8 @@ import "./podium-agreements.css";
  *
  * Built from the 2x exports (3024 wide; the frame is the home screen's
  * 3024 x 1892). Positions are their px via --u; the webps are 80% scale.
+ * The product sidenav, page header and tabs (and the Rights sub-navigation)
+ * stay pinned while the page body scrolls behind them.
  */
 
 const D = "/podium/agreements";
@@ -31,16 +33,21 @@ const STEPS = [
 type Step = (typeof STEPS)[number];
 const at = (s: Step) => STEPS.indexOf(s);
 
-const TIMELINE: [Step, number][] = [
+const SPEED = 0.9; // all timings, relative to the first cut
+const T = (ms: number) => Math.round(ms * SPEED);
+const TIMELINE_RAW: [Step, number][] = [
   ["cnPress", 900], ["tray", 1050], ["t1Press", 2000], ["t1", 2150], ["t2", 2700], ["t3Press", 3500], ["t3", 3650],
   ["crPress", 4400], ["general", 4550], ["gDown", 5400], ["gUp", 7600],
   ["rightsPress", 9300], ["periods", 9450], ["pDown", 10300], ["pUp", 11500],
   ["blocksPress", 12600], ["empty", 12750], ["addPress", 13900], ["blocks", 14050], ["bDown", 14900],
   ["editPress", 17000], ["terr", 17150], ["tDown", 18300], ["reset", 21300],
 ];
+const TIMELINE: [Step, number][] = TIMELINE_RAW.map(([s, ms]) => [s, T(ms)]);
 const DISSOLVE_MS = 700;
 const PAUSE_MS = 2500;
-const LOOP_MS = 21300 + DISSOLVE_MS + PAUSE_MS;
+const LOOP_MS = T(21300) + DISSOLVE_MS + PAUSE_MS;
+const HEAD = 355; // page header + tabs, pinned while the body scrolls under it
+const SUB = { x: 96, w: 504 }; // the Rights sub-navigation, pinned too
 
 const u = (n: number) => `calc(var(--u) * ${n})`;
 const box = (x: number, y: number, w: number, h: number): CSSProperties => ({ left: u(x), top: u(y), width: u(w), height: u(h) });
@@ -108,12 +115,14 @@ export default function PodiumAgreements() {
   const show = (s: Step): CSSProperties => ({ opacity: from(s) && !reset ? 1 : 0 });
 
   // a page taller than the frame, scrolled by `y` over `ms`
-  const page = (h: number, y: number, ms: number): CSSProperties => ({ height: u(h), transform: `translateY(${u(-y)})`, transitionDuration: `${ms}ms` });
+  const page = (h: number, y: number, ms: number): CSSProperties => ({ height: u(h), transform: `translateY(${u(-y)})`, transitionDuration: `${T(ms)}ms` });
   const gY = from("gUp") ? 0 : from("gDown") ? PAGES.general - H : 0;
   const pY = from("pUp") ? 0 : from("pDown") ? PAGES.periods - H : 0;
   const bY = from("bDown") ? BLOCKS_SCROLL : 0;
   const tY = from("tDown") ? TERR.body - (H - TERR.foot) : 0;
-  const sidebar = <img className="pagr-abs" src={`${D}/sidebar.webp`} alt="" draggable={false} style={{ ...box(0, 0, 96, H), zIndex: 4 }} />;
+  const head = (k: string) => <img className="pagr-abs" src={`${D}/${k}-head.webp`} alt="" draggable={false} style={{ ...box(96, 0, 2928, HEAD), zIndex: 3 }} />;
+  const sub = (k: string) => <img className="pagr-abs" src={`${D}/${k}-sub.webp`} alt="" draggable={false} style={{ ...box(SUB.x, HEAD, SUB.w, H - HEAD), zIndex: 3 }} />;
+  const sidebar = <img className="pagr-abs" src={`${D}/sidebar.webp`} alt="" draggable={false} style={{ ...box(0, 0, 96, H), zIndex: 4 }} />; // product sidenav, pinned
 
   return (
     <div
@@ -147,8 +156,9 @@ export default function PodiumAgreements() {
       <div className="pagr-layer" style={show("general")}>
         <div className="pagr-page" style={page(PAGES.general, gY, from("gUp") ? 1500 : 1900)}>
           <img className="pagr-abs" src={`${D}/general.webp`} alt="" draggable={false} style={box(0, 0, 3024, PAGES.general)} />
-          <Press b={[450, 285, 595, 352]} on={is("rightsPress")} round={10} />
         </div>
+        {head("general")}
+        <Press b={[450, 285, 595, 352]} on={is("rightsPress")} round={10} />
         {sidebar}
       </div>
 
@@ -156,8 +166,10 @@ export default function PodiumAgreements() {
       <div className="pagr-layer" style={show("periods")}>
         <div className="pagr-page" style={page(PAGES.periods, pY, 800)}>
           <img className="pagr-abs" src={`${D}/periods.webp`} alt="" draggable={false} style={box(0, 0, 3024, PAGES.periods)} />
-          <Press b={[120, 506, 570, 570]} on={is("blocksPress")} round={12} />
         </div>
+        {head("periods")}
+        {sub("periods")}
+        <Press b={[120, 506, 570, 570]} on={is("blocksPress")} round={12} />
         {sidebar}
       </div>
 
@@ -173,6 +185,8 @@ export default function PodiumAgreements() {
           <img className="pagr-abs" src={`${D}/blocks.webp`} alt="" draggable={false} style={box(0, 0, 3024, PAGES.blocks)} />
           <Press b={[1974, 3999, 2262, 4068]} on={is("editPress")} round={14} />
         </div>
+        {head("blocks")}
+        {sub("blocks")}
         {sidebar}
         <span className="pagr-scrim" style={{ opacity: from("terr") ? 1 : 0, zIndex: 7 }} />
         <div className="pagr-tray" style={{ ...box(TERR.x, 0, TERR.w, H), zIndex: 8, transform: from("terr") ? "none" : "translateX(105%)" }}>
