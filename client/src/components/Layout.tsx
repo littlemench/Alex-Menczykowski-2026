@@ -134,7 +134,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Footer */}
       <footer id="contact" className="py-24 mt-24">
         <div className="layout-grid">
-          <a href="mailto:alex.menczykowski@gmail.com" className="text-sm font-medium text-muted-foreground hover:underline">alex.menczykowski@gmail.com</a>
+          <a href="mailto:alex.menczykowski@gmail.com" className="text-sm font-normal text-foreground opacity-60 transition-colors hover:underline">alex.menczykowski@gmail.com</a>
         </div>
       </footer>
     </div>
