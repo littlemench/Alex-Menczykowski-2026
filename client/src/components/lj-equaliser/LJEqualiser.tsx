@@ -9,9 +9,9 @@ import "./lj-equaliser.css";
  * themselves act as an audio equaliser: each pixel column of each letter
  * shows its own pixels only from the baseline up to a bouncing level, so the
  * letterforms rise and fall column by column. While it plays the letters are
- * drawn on bigger blocks (13.3px, so the L's stem is two blocks wide); at
- * rest they're the exact wordmark. On leave every column fills back up to the full letter at
- * the same time. The mark stays as it is.
+ * drawn on bigger blocks (13.3px, so the L's stem is two blocks wide), at
+ * rest as well as while it plays, so the wordmark never changes resolution.
+ * On leave every column fills back up to the full letter at the same time. The mark stays as it is.
  * Reduced motion: the logo stays still.
  */
 
@@ -108,17 +108,12 @@ export default function LJEqualiser({ active, reducedMotion = false }: LJEqualis
     };
     // the mark, unchanged
     LJ.icon.forEach(([x, y]) => cell(x, y, LJ.iconSize));
-    // the wordmark: exact at rest; on the equaliser's bigger blocks while it plays
-    if (s.mode === "word") {
-      LJ.letters.forEach((L) =>
-        L.cells.forEach(([c, r]) => cell(L.x + c * LJ.cell, LJ.top + r * LJ.cell, LJ.cell))
-      );
-      return;
-    }
+    // the wordmark, always on the equaliser's simplified blocks: full letters
+    // at rest, each column from the baseline up to its level while it plays
     const B = LJ_EQ.block;
     s.cols.forEach((col) => {
-      // the letter's own blocks, shown from the baseline up to the level
-      const from = ROWS - Math.max(1, Math.round(col.level));
+      const level = s.mode === "word" ? ROWS : col.level;
+      const from = ROWS - Math.max(1, Math.round(level));
       for (let r = from; r < ROWS; r++) {
         if (!col.word[r]) continue;
         const y = LJ_EQ.top + r * B;
