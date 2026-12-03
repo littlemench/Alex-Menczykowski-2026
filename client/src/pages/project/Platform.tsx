@@ -1,10 +1,12 @@
 import Layout from "@/components/Layout";
 import ProjectCarousel from "@/components/ProjectCarousel";
+import PodiumMerge from "@/components/podium-merge/PodiumMerge";
+import PodiumMapping from "@/components/podium-mapping/PodiumMapping";
 import ProofPoints from "@/components/ProofPoints";
 import PodiumLockup from "@/components/podium-lockup/PodiumLockup";
 import PodiumAgreements from "@/components/podium-agreements/PodiumAgreements";
 import { Link } from "wouter";
-import { sections, proofPointSections, carousel1Slides, carousel2Slides, carousel3Slides } from "@/content/platform.content";
+import { sections, proofPointSections, carousel1Slides } from "@/content/platform.content";
 
 export default function PlatformProject() {
   return (
@@ -43,8 +45,10 @@ export default function PlatformProject() {
             {sections.myRole.map((p, i) => <p key={i}>{p}</p>)}
           </section>
 
-          {/* Carousel */}
-          <ProjectCarousel slides={carousel2Slides} />
+          {/* Reviewing an IP cluster: scroll, retain, merge */}
+          <figure className="media-width">
+            <PodiumMerge />
+          </figure>
 
           {/* Strategy */}
           <section className="space-y-6 content-width">
@@ -66,8 +70,10 @@ export default function PlatformProject() {
             <ProofPoints sections={proofPointSections} />
           </section>
 
-          {/* Carousel 3 */}
-          <ProjectCarousel slides={carousel3Slides} />
+          {/* Work mapping: select versions, then drag writers into shared lanes */}
+          <figure className="media-width">
+            <PodiumMapping />
+          </figure>
 
           {/* Reflection */}
           <section className="space-y-6 content-width">
