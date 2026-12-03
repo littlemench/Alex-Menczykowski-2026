@@ -19,7 +19,7 @@ const D = "/podium/merge";
 const STRIP_X = 96; // the card row's clip edge (px): the side nav's right edge, so cards pass behind it
 
 const STEP = 508; // one card
-const END = 4264 - 58 - 2560; // last card's right edge lands 58px from the edge, as the header buttons
+const END = 4211 - 2501; // the last card's outer right edge (4211) lines up with the buttons' right edge (2501)
 
 const STEPS = [
   "rest", "nextPress", "next", "lastPress", "last", "firstPress", "first",
