@@ -41,7 +41,7 @@ export default function PlayIndex() {
 
         <div className="content-width space-y-6 mt-24">
           <p>
-            A place to store the work and projects on the periphery. Examples of where i've explored new technologies, side hustles, and ideas across the Design spectrum.
+            A home for work and projects on the periphery. Examples of where I've explored new technologies, side hustles, and ideas across the design spectrum.
           </p>
         </div>
       </section>

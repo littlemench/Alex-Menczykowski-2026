@@ -49,7 +49,7 @@
 
 - **value**: [25%]
   **label**: [Volume]
-  **note**: [~400k decisions auto-matched in the first 1.5 months — around 25% of total manual matching volume]
+  **note**: [~400k decisions auto-matched in the first 1.5 months – around 25% of total manual matching volume]
 
 - **value**: [$800k]
   **label**: [Value]
@@ -69,7 +69,7 @@ Ingesting, processing and registering music metadata is a complex, often protrac
 
 In recent months, a revised approach to prototyping, component design and implementation has transformed how fast we design, deploy and iterate. It runs through a central platform function rebuilt for agentic work.  
 
-The first phase of tools developed is now the primary mechanism for the ingestion and optimisation of catalogue and associated metadata across our two main business units — Kobalt and amra — and forms the basis of a platform that’s being continually refined and grown by squads across the business.
+The first phase of tools developed is now the primary mechanism for the ingestion and optimisation of catalogue and associated metadata across our two main business units – Kobalt and amra – and forms the basis of a platform that’s being continually refined and grown by squads across the business.
 
 ---
 
@@ -83,7 +83,7 @@ Firstly, the level of trust in our stakeholder and user groups was low, ultimate
 
 Secondly, the lack of front-end and ‘craft’ based expertise in the engineering function meant that the output was at risk of being rudimentary, unintuitive, and inconsistent - ultimately further reducing the risk of adoption in an already suspicious audience. 
 
-All of this was exacerbated by the fact that we were attempting to replace a complex and monolithic legacy database, a catalogue growing at roughly 4x its historic rate, and a sudden wave of unfamiliar file formats from new partners — all landing on operations teams who were already stretched thin on manual data-quality work.
+All of this was exacerbated by the fact that we were attempting to replace a complex and monolithic legacy database, a catalogue growing at roughly 4x its historic rate, and a sudden wave of unfamiliar file formats from new partners – all landing on operations teams who were already stretched thin on manual data-quality work.
 
 ---
 
@@ -107,19 +107,19 @@ More recently we rebuilt how we prototype, writing three agent skills that help 
 
 - **title**: [Slide title]
 - **description**: [What this screen or flow shows and why it matters]
-- **imageLabel**: [Platform — Slide 1]
+- **imageLabel**: [Platform – Slide 1]
 
 ### Slide 2
 
 - **title**: [Slide title]
 - **description**: [What this screen or flow shows and why it matters]
-- **imageLabel**: [Platform — Slide 2]
+- **imageLabel**: [Platform – Slide 2]
 
 ### Slide 3
 
 - **title**: [Slide title]
 - **description**: [What this screen or flow shows and why it matters]
-- **imageLabel**: [Platform — Slide 3]
+- **imageLabel**: [Platform – Slide 3]
 
 ---
 

@@ -15,8 +15,8 @@ export default function Kobalt25Project() {
       <article className="layout-grid">
         <div className="space-y-16">
           <div className="content-width space-y-6">
-            <p className="lead">We celebrated our 25th anniversary as a business with a new logo and derivative of the Kobalt brand identity.</p>
-            <p className="lead">And in addition to a merch drop, some internal events, and a few other gifts we also created a simple desktop background generator that meant our teams could apply their own version of the identity.</p>
+            <p className="lead">We celebrated our 25th anniversary as a business with a new logo and a derivative of the Kobalt brand identity.</p>
+            <p className="lead">Alongside a merch drop, some internal events and a few other gifts, we also created a simple desktop background generator that meant our teams could apply their own version of the identity.</p>
           </div>
 
           <div className="content-width mf-wrap">
@@ -26,7 +26,7 @@ export default function Kobalt25Project() {
           </div>
 
           <div className="content-width space-y-6">
-            <p className="lead">The tool let users choose apply their choice of tones from the Kobalt pallete to one of four templates.</p>
+            <p className="lead">The tool let users apply their choice of tones from the Kobalt palette to one of four templates.</p>
           </div>
 
           <div className="space-y-16">
