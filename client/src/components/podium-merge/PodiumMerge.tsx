@@ -16,7 +16,7 @@ import "./podium-merge.css";
  */
 
 const D = "/podium/merge";
-const STRIP_X = 160; // the card row's clip edge (px), just left of card 1
+const STRIP_X = 96; // the card row's clip edge (px): the side nav's right edge, so cards pass behind it
 
 const STEP = 508; // one card
 const END = 4264 - 58 - 2560; // last card's right edge lands 58px from the edge, as the header buttons

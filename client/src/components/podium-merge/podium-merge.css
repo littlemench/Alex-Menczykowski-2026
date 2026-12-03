@@ -12,10 +12,10 @@
 }
 .pm img { display: block; max-width: none; user-select: none; }
 .pm-base { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the card row: clipped from just left of card 1 to the right edge */
+/* the card row: from the side nav's edge to the right edge, so cards pass behind the nav */
 .pm-clip {
   position: absolute;
-  left: calc(var(--u) * 160);
+  left: calc(var(--u) * 96);
   right: 0;
   top: calc(var(--u) * 340);
   height: calc(var(--u) * 816);
@@ -25,7 +25,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: calc(var(--u) * 4104);
+  width: calc(var(--u) * 4168);
   height: 100%;
   will-change: transform;
   transition-property: transform;
