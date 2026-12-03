@@ -1,12 +1,12 @@
 import Layout from "@/components/Layout";
-import ProjectCarousel from "@/components/ProjectCarousel";
+import MediaFrame from "@/components/media-frame/MediaFrame";
 import PodiumMerge from "@/components/podium-merge/PodiumMerge";
 import PodiumMapping from "@/components/podium-mapping/PodiumMapping";
 import ProofPoints from "@/components/ProofPoints";
 import PodiumLockup from "@/components/podium-lockup/PodiumLockup";
 import PodiumAgreements from "@/components/podium-agreements/PodiumAgreements";
 import { Link } from "wouter";
-import { sections, proofPointSections, carousel1Slides } from "@/content/platform.content";
+import { sections, proofPointSections } from "@/content/platform.content";
 
 export default function PlatformProject() {
   return (
@@ -14,12 +14,16 @@ export default function PlatformProject() {
       <article className="layout-grid">
         <div className="space-y-24">
 
-          {/* Sub-header + Hero carousel */}
+          {/* Sub-header + hero image */}
           <div className="space-y-12">
             <div>
               <p className="sub-header">A new generation of data processing tools for the Kobalt music group</p>
             </div>
-            <ProjectCarousel slides={carousel1Slides} />
+            <figure className="media-width mf-wrap">
+              <MediaFrame>
+                <img src="/platform/podium-components.webp" alt="Podium Components: KTech's design system and component registry, with a live example application" />
+              </MediaFrame>
+            </figure>
           </div>
 
           {/* Context */}
