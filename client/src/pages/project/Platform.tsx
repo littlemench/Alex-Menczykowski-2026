@@ -1,8 +1,9 @@
 import Layout from "@/components/Layout";
 import ProjectCarousel from "@/components/ProjectCarousel";
+import PodiumMerge from "@/components/podium-merge/PodiumMerge";
 import ProofPoints from "@/components/ProofPoints";
 import { Link } from "wouter";
-import { sections, proofPointSections, carousel1Slides, carousel2Slides, carousel3Slides } from "@/content/platform.content";
+import { sections, proofPointSections, carousel1Slides, carousel3Slides } from "@/content/platform.content";
 
 export default function PlatformProject() {
   return (
@@ -36,8 +37,10 @@ export default function PlatformProject() {
             {sections.myRole.map((p, i) => <p key={i}>{p}</p>)}
           </section>
 
-          {/* Carousel */}
-          <ProjectCarousel slides={carousel2Slides} />
+          {/* Reviewing an IP cluster: scroll, retain, merge */}
+          <figure className="media-width">
+            <PodiumMerge />
+          </figure>
 
           {/* Strategy */}
           <section className="space-y-6 content-width">
