@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from "react";
 import { Link } from "wouter";
 
 /**
@@ -13,6 +13,8 @@ import { Link } from "wouter";
  *       touch: when the card is >= 60% in view, for `holdMs`, then off again;
  *              replays each time it re-enters the viewport
  *   - honours prefers-reduced-motion (no auto-play on scroll)
+ *   - desktop: a small white tooltip with the project's name follows the
+ *     cursor, easing after it with a slight lag (snaps with reduced motion)
  *
  * Each project's animation is a child that only has to animate between
  * `active === false` (rest state, which must work as a still thumbnail) and
@@ -35,6 +37,8 @@ export interface AnimatedThumbnailProps {
   href?: string;
   /** accessible name for the card */
   label: string;
+  /** text in the cursor tooltip on desktop; defaults to `label`, false hides it */
+  tooltip?: string | false;
   /** greyed out, not clickable, never animates (projects not yet live) */
   disabled?: boolean;
   /**
@@ -71,6 +75,7 @@ function useMedia(query: string): boolean {
 export default function AnimatedThumbnail({
   href,
   label,
+  tooltip,
   disabled = false,
   touchMode = "peek",
   holdMs = 1400,
@@ -119,15 +124,72 @@ export default function AnimatedThumbnail({
     };
   }, [canHover, disabled, reducedMotion, touchMode, holdMs, threshold]);
 
+  // cursor tooltip (desktop): eases toward the pointer each frame
+  const tipText = tooltip === false ? null : tooltip ?? label;
+  const showTip = canHover && !disabled && !!tipText;
+  const tipRef = useRef<HTMLSpanElement>(null);
+  const [tipOn, setTipOn] = useState(false);
+  const target = useRef({ x: 0, y: 0 });
+  const pos = useRef({ x: 0, y: 0 });
+  const raf = useRef(0);
+  const place = () => {
+    const t = tipRef.current;
+    if (t) t.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
+  };
+  const follow = () => {
+    const ease = reducedMotion ? 1 : 0.16; // lower = more lag
+    pos.current.x += (target.current.x - pos.current.x) * ease;
+    pos.current.y += (target.current.y - pos.current.y) * ease;
+    place();
+    const still = Math.abs(target.current.x - pos.current.x) < 0.1 && Math.abs(target.current.y - pos.current.y) < 0.1;
+    raf.current = still ? 0 : requestAnimationFrame(follow);
+  };
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  const aim = (e: RPointerEvent<HTMLElement>, snap = false) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    target.current = { x: e.clientX - r.left + 14, y: e.clientY - r.top + 18 };
+    if (snap) {
+      pos.current = { ...target.current };
+      place();
+    }
+    if (!raf.current) raf.current = requestAnimationFrame(follow);
+  };
+
   const hoverHandlers =
     canHover && !disabled
       ? {
-          onPointerEnter: () => setActive(true),
-          onPointerLeave: () => setActive(false),
+          onPointerEnter: (e: RPointerEvent<HTMLElement>) => {
+            setActive(true);
+            if (showTip) {
+              aim(e, true);
+              setTipOn(true);
+            }
+          },
+          onPointerMove: (e: RPointerEvent<HTMLElement>) => showTip && aim(e),
+          onPointerLeave: () => {
+            setActive(false);
+            setTipOn(false);
+          },
           onFocus: () => setActive(true),
           onBlur: () => setActive(false),
         }
       : {};
+
+  const tip = showTip ? (
+    <span
+      ref={tipRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute left-0 top-0 z-50 whitespace-nowrap rounded-md bg-white px-3 py-1.5 text-[#1a1a1a]"
+      style={{
+        opacity: tipOn ? 1 : 0,
+        transition: "opacity 160ms ease",
+        boxShadow: "0 6px 20px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08)",
+        willChange: "transform",
+      }}
+    >
+      {tipText}
+    </span>
+  ) : null;
 
   const face = (
     <div
@@ -139,7 +201,7 @@ export default function AnimatedThumbnail({
     </div>
   );
 
-  const cardClass = `block group ${className}`;
+  const cardClass = `relative block group ${className}`;
 
   if (disabled || !href) {
     return (
@@ -164,6 +226,7 @@ export default function AnimatedThumbnail({
         {...hoverHandlers}
       >
         {face}
+        {tip}
       </a>
     );
   }
@@ -171,6 +234,7 @@ export default function AnimatedThumbnail({
   return (
     <Link href={href} className={cardClass} aria-label={label} {...hoverHandlers}>
       {face}
+      {tip}
     </Link>
   );
 }

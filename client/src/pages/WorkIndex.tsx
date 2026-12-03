@@ -11,7 +11,7 @@ export default function WorkIndex() {
         <div className="space-y-16">
           {/* KOSIGN: the kosignmusic.com hero; the video plays on hover / while on screen */}
           <div className="content-width">
-            <AnimatedThumbnail href="/work/kosign" label="KOSIGN Case Study" touchMode="whileVisible">
+            <AnimatedThumbnail href="/work/kosign" label="KOSIGN Case Study" tooltip="KOSIGN launch" touchMode="whileVisible">
               {({ active }) => <KosignSplash active={active} />}
             </AnimatedThumbnail>
           </div>
@@ -19,7 +19,7 @@ export default function WorkIndex() {
           {/* Kobalt Client Product */}
           {/* Client Portal: Home at rest; all four screens line up on hover */}
           <div className="content-width">
-            <AnimatedThumbnail href="/work/portal" label="Kobalt Client Portal" holdMs={2500}>
+            <AnimatedThumbnail href="/work/portal" label="Kobalt Client Product" holdMs={2500}>
               {({ active, reducedMotion }) => (
                 <PortalScreens active={active} reducedMotion={reducedMotion} />
               )}

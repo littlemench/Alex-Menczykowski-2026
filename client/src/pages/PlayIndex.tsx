@@ -11,14 +11,14 @@ export default function PlayIndex() {
         <div className="space-y-16">
           {/* Shots: film photos hard-cutting behind the logo on hover */}
           <div className="content-width">
-            <AnimatedThumbnail href="http://shots.photography/" label="Shots" touchMode="whileVisible">
+            <AnimatedThumbnail href="http://shots.photography/" label="Shots" tooltip="Shots Photography" touchMode="whileVisible">
               {({ active, reducedMotion }) => <ShotsBurst active={active} reducedMotion={reducedMotion} />}
             </AnimatedThumbnail>
           </div>
 
           {/* Kobalt25: peeling clear-vinyl sticker */}
           <div className="content-width">
-            <AnimatedThumbnail href="/play/kobalt25" label="Kobalt25">
+            <AnimatedThumbnail href="/play/kobalt25" label="Kobalt25" tooltip="Kobalt 25">
               {({ active }) => (
                 <PeelSticker
                   src="/kobalt25/sticker-25-years.png"
