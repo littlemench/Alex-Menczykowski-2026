@@ -34,6 +34,9 @@ const ghostStyle = (src: string, split: number) => ({
 export interface PodiumSceneProps {
   active: boolean;
   reducedMotion?: boolean;
+  /** no gradient, grain or frame: the card alone, fading out to the right and
+   *  bottom, and a plain dissolve between brands (no flash) */
+  plain?: boolean;
 }
 
 // the lockup's flicker on a change of brand: how long each flash holds (ms),
@@ -59,7 +62,7 @@ const makeGlitch = (): Glitch => ({
 });
 const GLITCH_TICK = 55; // new glitch frame every ~55ms while flashing
 
-export default function PodiumScene({ active, reducedMotion = false }: PodiumSceneProps) {
+export default function PodiumScene({ active, reducedMotion = false, plain = false }: PodiumSceneProps) {
   // rest is amra; hover switches to Kobalt
   const REST = "amra" as const;
   const target: "kobalt" | "amra" = active ? "kobalt" : REST;
@@ -73,9 +76,9 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       setGlitch(null);
       return undefined;
     }
-    // leaving: no flicker, the lockup dissolves back with everything else
-    if (target === REST) {
-      setLogo(REST);
+    // leaving (or the plain version): no flicker, the lockup dissolves with everything else
+    if (target === REST || plain) {
+      setLogo(target);
       setGlitch(null);
       return undefined;
     }
@@ -94,7 +97,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
       timers.forEach((x) => window.clearTimeout(x));
       setGlitch(null);
     };
-  }, [target, reducedMotion]);
+  }, [target, reducedMotion, plain]);
 
   const ref = useRef<HTMLDivElement>(null);
   // frame radius and shadow in real pixels, scaled as the KOSIGN thumbnail's
@@ -123,8 +126,8 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
     <div className="pod-wrap">
     <div
       ref={ref}
-      className={`pod ${target === "amra" ? "pod--amra" : ""} ${reducedMotion ? "pod--reduced" : ""}`}
-      style={{
+      className={`pod ${target === "amra" ? "pod--amra" : ""} ${reducedMotion ? "pod--reduced" : ""} ${plain ? "pod--plain" : ""}`}
+      style={plain ? undefined : {
         borderRadius: `${20 * k}px`,
         // the KOSIGN thumbnail's shadow, exactly
         boxShadow: `0 ${32 * k}px ${76 * k}px rgba(0, 0, 0, 0.3), 0 ${4 * k}px ${12 * k}px rgba(0, 0, 0, 0.08)`,
@@ -136,13 +139,13 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
     >
       {BRANDS.map((b) => (
         <div key={b.key} className={`pod-layer pod-layer--${b.key}`}>
-          <div className="pod-bg" aria-hidden="true">
+          {!plain && <div className="pod-bg" aria-hidden="true">
             <img className="pod-grad pod-grad--a" src={b.grad} alt="" draggable={false} />
             {/* colour fields in the brand palette, flowing through the frame */}
             <span className="pod-blob pod-blob--primary" />
             <span className="pod-blob pod-blob--dark" />
             <span className="pod-blob pod-blob--light" />
-          </div>
+          </div>}
           <div className="pod-card">
             <span className="pod-side" />
             <img className="pod-nav" src={b.nav} alt="" draggable={false} />
@@ -168,7 +171,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
               style={{
                 opacity: logo === b.key ? 1 : 0,
                 // flashes are instant; the return to amra dissolves with the scene
-                transition: target === REST && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
+                transition: (target === REST || plain) && !reducedMotion ? "opacity 1400ms ease-in-out" : "none",
               }}
             />
           ))}
@@ -188,7 +191,7 @@ export default function PodiumScene({ active, reducedMotion = false }: PodiumSce
           {glitch && <span className="pod-scan" style={{ top: `${glitch.slices[0].top}%` }} />}
         </div>
       </div>
-      <span className="pod-grain" aria-hidden="true" />
+      {!plain && <span className="pod-grain" aria-hidden="true" />}
     </div>
     </div>
   );

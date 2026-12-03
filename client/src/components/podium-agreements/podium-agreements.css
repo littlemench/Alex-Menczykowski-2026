@@ -1,0 +1,43 @@
+/* PodiumAgreements: positions are px of the 3024 x 1892 exports; --u is one.
+   Radius and shadow (as the KOSIGN thumbnail) are set inline. */
+.pagr {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3024 / 1892;
+  overflow: hidden;
+  container-type: inline-size;
+  --u: calc(100cqw / 3024);
+  background: #f5f5f5;
+  isolation: isolate;
+}
+.pagr img { display: block; max-width: none; user-select: none; }
+.pagr-layer { position: absolute; inset: 0; overflow: hidden; isolation: isolate; transition: opacity 450ms ease; }
+.pagr-abs { position: absolute; }
+.pagr-fade { transition: opacity 235ms ease; }
+.pagr-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  will-change: transform;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+}
+.pagr-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.12); transition: opacity 360ms ease; }
+.pagr-tray {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 calc(var(--u) * 60) rgba(0, 0, 0, 0.12);
+  transition: transform 470ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 450ms ease;
+}
+.pagr-press {
+  position: absolute;
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 100ms ease;
+  z-index: 6;
+}
+.pagr-press--on { background: rgba(0, 0, 0, 0.1); }
+.pagr--instant *, .pagr--reduced * { transition: none !important; }
