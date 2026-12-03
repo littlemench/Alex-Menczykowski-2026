@@ -3,6 +3,7 @@ import MediaFrame from "@/components/media-frame/MediaFrame";
 import PodiumMerge from "@/components/podium-merge/PodiumMerge";
 import PodiumMapping from "@/components/podium-mapping/PodiumMapping";
 import ProofPoints from "@/components/ProofPoints";
+import PodiumSkills from "@/components/podium-skills/PodiumSkills";
 import PodiumLockup from "@/components/podium-lockup/PodiumLockup";
 import PodiumAgreements from "@/components/podium-agreements/PodiumAgreements";
 import { Link } from "wouter";
@@ -42,6 +43,12 @@ export default function PlatformProject() {
             <h2>The real problem</h2>
             {sections.realProblem.map((p, i) => <p key={i}>{p}</p>)}
           </section>
+
+          {/* The prototyping skills: structure, implement, refine, and the guides they read */}
+          {/* wider than the other media so the diagram's labels stay legible */}
+          <figure className="w-full lg:w-[62%] mx-auto">
+            <PodiumSkills />
+          </figure>
 
           {/* My role */}
           <section className="space-y-6 content-width">
