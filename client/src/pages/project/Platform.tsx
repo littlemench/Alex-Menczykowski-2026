@@ -18,7 +18,7 @@ export default function PlatformProject() {
           {/* Sub-header + hero: the nav dissolving between amra and Kobalt */}
           <div className="space-y-12">
             <div>
-              <p className="sub-header">A new generation of data processing tools for the Kobalt music group</p>
+              <p className="sub-header">A new generation of data processing tools for the Kobalt Music Group</p>
             </div>
             <figure className="media-width">
               <PodiumLockup />
