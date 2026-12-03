@@ -25,10 +25,6 @@
   **label**: Activation to submission  
   **note**: 90% reduction in days to first submission since launch 
 
-- **value**: 91% 
-  **label**: Acceptance to submission  
-  **note**: 91% reduction in days to first submission since launch 
-
 - **value**: 32% 
   **label**: Metadata quality  
   **note**: 32% improvement in ISRC coverage since launch  
@@ -43,11 +39,11 @@
 
 <!-- 1–3 paragraphs setting the scene. What was the product? What was the opportunity? -->
 
-KOSIGN is a new solution for a new segment -  an existing music industry leader prioritising a growing, underserved middle-market of songwriters who don’t collect the publishing royalties they’re owed.
+KOSIGN is a new solution for a new segment -  an existing music industry leader prioritising a growing, underserved mid-market of songwriters who don’t collect the publishing royalties they’re owed.
 
 The ambition was to create a self-serve, admin-only publishing offering, delivering transparency, efficiency, and security using the market reputation Kobalt has amassed over 25 years.
 
-Fast forward 18 months since launch, and we’re operating a rapidly growing corporate venture with 100k applicants, 5000 MAU, and administer publishing rights for over 100k new songs.
+Eighteen months after launch, we’re operating a rapidly growing corporate venture with 100k applicants, 5,000 MAU, and administering publishing rights for over 100k new songs.
 
 ---
 
@@ -57,7 +53,7 @@ Fast forward 18 months since launch, and we’re operating a rapidly growing cor
 
 Publishing isn’t sexy - it’s complex, misunderstood, and built on delayed gratification. And for most writers and artists, the challenge isn’t just choosing the right solution - it’s being aware that there is a problem at all.
 
-The key challenge was to sell both the problem and the solution. And doing that successfully whilst navigating internal and external tensions: perceived cost versus value, self-serve simplicity versus legal and security requirements, startup speed versus enterprise governance, and alignment across globally distributed teams, sponsors and industry experts.
+The key challenge was to sell both the problem and the solution. Doing that successfully meant navigating internal and external tensions: perceived cost versus value, self-serve simplicity versus legal and security requirements, startup speed versus enterprise governance, and alignment across globally distributed teams, sponsors and industry experts.
 
 ---
 
@@ -69,7 +65,7 @@ I was responsible for defining the end-to-end experience strategy and execution 
 
 The core of the experience is built on functionality made possible by the existing Kobalt client ‘Portal’ - transposing these capabilities into a self-serve product for a mid-market audience. I set and implemented design direction across application, onboarding, verification, in-life usage, marketing and socials, collaborating closely with product, engineering, legal, operations, marketing and executive stakeholders to get to market - and grow once there. 
 
-My work after launch prioritised the moments across the funnel most closely related to delivering on our North Star metric of number of ‘delivered’ writers - the successful applicants who completed onboarding and setup, before critically submitting their first songs for registration and eventual collection.
+My work after launch prioritised the moments across the funnel most closely related to delivering on our North Star metric: the number of ‘delivered’ writers - the successful applicants who completed onboarding and setup and, critically, submitted their first songs for registration and eventual collection.
 
 ---
 
@@ -81,19 +77,19 @@ My work after launch prioritised the moments across the funnel most closely rela
 
 - **title**: [Slide title]
 - **description**: [What this screen or flow shows and why it matters]
-- **imageLabel**: [KOSIGN — Slide 1]
+- **imageLabel**: [KOSIGN – Slide 1]
 
 ### Slide 2
 
 - **title**: [Slide title]
 - **description**: [What this screen or flow shows and why it matters]
-- **imageLabel**: [KOSIGN — Slide 2]
+- **imageLabel**: [KOSIGN – Slide 2]
 
 ### Slide 3
 
 - **title**: [Slide title]
 - **description**: [What this screen or flow shows and why it matters]
-- **imageLabel**: [KOSIGN — Slide 3]
+- **imageLabel**: [KOSIGN – Slide 3]
 
 ---
 
@@ -115,8 +111,8 @@ In prioritising speed to market, we deliberately deferred capabilities and inter
 
 <!-- 1–2 paragraphs. What did this project teach you? What would you do differently? -->
 
-KOSIGN reinforced that many of the hardest design challenges are outside of  pixels or flows. They’re about the context our target segments operate with, sequencing effort across multi-disciplinary teams, and finding the right relationship with the mothership to be able to ship and learn at pace. 
+KOSIGN reinforced that many of the hardest design challenges are outside of  pixels or flows. They’re about the context our target segments operate in, sequencing effort across multi-disciplinary teams, and finding the right relationship with the mothership to be able to ship and learn at pace. 
 
-One key learning was not re-claiming ownership of website development early enough. The core product supported fast iteration, but the web stack limited our ability to experiment at the pace required. A more explicit focus on foundations for capturing data and metrics in the buildup to launch would have had a significant impact on our ability to identify opportunities. 
+One key learning was not reclaiming ownership of website development early enough. The core product supported fast iteration, but the web stack limited our ability to experiment at the pace required. A more explicit focus on foundations for capturing data and metrics in the build-up to launch would have had a significant impact on our ability to identify opportunities. 
 
 Had we retained the ability to shape our ‘design conditions’ across tooling, decision making, and metrics across the funnel, it’s likely more positive change could have been realised. We’re now in the process of rectifying that.

@@ -67,7 +67,7 @@ export default function PortalProject() {
             <ul className="list-disc pl-5 space-y-4">
               {sections.strategyDecisions.map((d) => (
                 <li key={d.title}>
-                  <span className="font-medium">{d.title}</span> — {d.text}
+                  <span className="font-medium">{d.title}</span> – {d.text}
                 </li>
               ))}
             </ul>

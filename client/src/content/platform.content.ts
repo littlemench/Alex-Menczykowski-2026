@@ -1,4 +1,4 @@
-// Generated from platform.md — edit copy there, then update this file to match.
+// Generated from platform.md – edit copy there, then update this file to match.
 
 export const meta = {
   title: "Podium Platform",
@@ -56,7 +56,7 @@ export const proofPointSections = [
       {
         value: "25%",
         label: "Volume",
-        note: "~400k decisions auto-matched in the first 1.5 months — around 25% of total manual matching volume",
+        note: "~400k decisions auto-matched in the first 1.5 months – around 25% of total manual matching volume",
       },
       {
         value: "$800k",
@@ -76,14 +76,14 @@ export const sections = {
   context: [
     "Ingesting, processing and registering music metadata is a complex, often protracted process. At Kobalt the same monolithic system has been used for over 20 years, without any meaningful change. But an internal re-platforming unlocked an ongoing sequence of projects to redefine workflows and tooling in a post-automation world across multiple business verticals.",
     "In recent months, a revised approach to prototyping, component design and implementation has transformed how fast we design, deploy and iterate. It runs through a central platform function rebuilt for agentic work.",
-    "The first phase of tools developed is now the primary mechanism for the ingestion and optimisation of catalogue and associated metadata across our two main business units — Kobalt and amra — and forms the basis of a platform that's being continually refined and grown by squads across the business.",
+    "The first phase of tools developed is now the primary mechanism for the ingestion and optimisation of catalogue and associated metadata across our two main business units – Kobalt and amra – and forms the basis of a platform that's being continually refined and grown by squads across the business.",
   ],
 
   realProblem: [
     "Aside from the complexity in subject matter and sensitivity for risk or error, the main challenges were twofold.",
     "Firstly, the level of trust in our stakeholder and user groups was low, ultimately rooted in the desired shift from an exhaustive analog workflow to an automation-first, 'human in the loop' approach, compounded by a lack of tolerance for the iterative approach required to define and deliver value.",
-    "Secondly, the lack of front-end and 'craft' based expertise in the engineering function meant that the output was at risk of being rudimentary, unintuitive, and inconsistent — ultimately further reducing the risk of adoption in an already suspicious audience.",
-    "All of this was exacerbated by the fact that we were attempting to replace a complex and monolithic legacy database, a catalogue growing at roughly 4x its historic rate, and a sudden wave of unfamiliar file formats from new partners — all landing on operations teams who were already stretched thin on manual data-quality work.",
+    "Secondly, the lack of front-end and 'craft' based expertise in the engineering function meant that the output was at risk of being rudimentary, unintuitive, and inconsistent – ultimately further reducing the risk of adoption in an already suspicious audience.",
+    "All of this was exacerbated by the fact that we were attempting to replace a complex and monolithic legacy database, a catalogue growing at roughly 4x its historic rate, and a sudden wave of unfamiliar file formats from new partners – all landing on operations teams who were already stretched thin on manual data-quality work.",
   ],
 
   myRole: [
@@ -96,8 +96,8 @@ export const sections = {
     "Whilst the challenge of building tooling that worked accurately and was accessible and effective for users was critical, the conditions and processes surrounding the new tools proved even harder.",
 
   strategyDecisions: [
-    "Shifting to an automation-first approach, and working closely with engineers and SMEs to define thresholds — ensuring we only automated what we could do with confidence, routing more complex decisions to specialists — a genuinely complex political and cultural challenge.",
-    "Aligning on an approach to the catalogue clean-up backlog: prioritising value, not volume — accepting that most clusters would stay untouched for longer, in exchange for unlocking the majority of value fast — again, an extremely culturally sensitive issue.",
+    "Shifting to an automation-first approach, and working closely with engineers and SMEs to define thresholds – ensuring we only automated what we could do with confidence, routing more complex decisions to specialists – a genuinely complex political and cultural challenge.",
+    "Aligning on an approach to the catalogue clean-up backlog: prioritising value, not volume – accepting that most clusters would stay untouched for longer, in exchange for unlocking the majority of value fast – again, an extremely culturally sensitive issue.",
     "Defining and implementing a design language and interaction library that could be applied across both business units with minimal differentiation to reduce risk and effort when deploying between organisations.",
   ],
 
