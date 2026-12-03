@@ -1,8 +1,9 @@
 import Layout from "@/components/Layout";
 import ProjectCarousel from "@/components/ProjectCarousel";
+import PodiumMapping from "@/components/podium-mapping/PodiumMapping";
 import ProofPoints from "@/components/ProofPoints";
 import { Link } from "wouter";
-import { sections, proofPointSections, carousel1Slides, carousel2Slides, carousel3Slides } from "@/content/platform.content";
+import { sections, proofPointSections, carousel1Slides, carousel2Slides } from "@/content/platform.content";
 
 export default function PlatformProject() {
   return (
@@ -54,8 +55,10 @@ export default function PlatformProject() {
             <ProofPoints sections={proofPointSections} />
           </section>
 
-          {/* Carousel 3 */}
-          <ProjectCarousel slides={carousel3Slides} />
+          {/* Work mapping: select versions, then drag writers into shared lanes */}
+          <figure className="media-width">
+            <PodiumMapping />
+          </figure>
 
           {/* Reflection */}
           <section className="space-y-6 content-width">
