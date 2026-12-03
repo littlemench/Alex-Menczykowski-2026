@@ -1,0 +1,50 @@
+/* PodiumMerge: positions are px of the 2560 x 1360 export; --u is one.
+   Radius and shadow (as the KOSIGN thumbnail) are set inline. */
+.pm {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2560 / 1360;
+  overflow: hidden;
+  container-type: inline-size;
+  --u: calc(100cqw / 2560);
+  background: #fafafa;
+  isolation: isolate;
+}
+.pm img { display: block; max-width: none; user-select: none; }
+.pm-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the card row: from the side nav's edge to the right edge, so cards pass behind the nav */
+.pm-clip {
+  position: absolute;
+  left: calc(var(--u) * 96);
+  right: 0;
+  top: calc(var(--u) * 340);
+  height: calc(var(--u) * 816);
+  overflow: hidden;
+}
+.pm-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 4168);
+  height: 100%;
+  will-change: transform;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+}
+.pm-strip-img { width: 100%; height: 100%; }
+.pm-card {
+  position: absolute;
+  top: 0;
+  width: calc(var(--u) * 508);
+  height: 100%;
+  transition-property: opacity;
+  transition-timing-function: ease;
+}
+.pm-press {
+  position: absolute;
+  border-radius: calc(var(--u) * 10);
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 100ms ease;
+}
+.pm-press--on { background: rgba(0, 0, 0, 0.1); }
+.pm--instant *, .pm--reduced * { transition: none !important; }
