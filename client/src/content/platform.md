@@ -95,6 +95,8 @@ Design lead across the platform, partnering with operations, engineering, and pr
 
 We worked closely with  SME operators to separate genuine business rules from inherited habit, with product managers to and sequencing the work toward whichever pillar would unblock operations teams fastest, and with engineers to shape a component registry that could be applied seamlessly across both business units by engineers with low confidence in front end development. 
 
+More recently I rebuilt how we prototype. I wrote three agent skills — structure, implement and refine — that take an initial idea to a signed-off spec before any code is written, build it from Podium Components and shared guides for design principles, styling and copy, then refine it without drift. Each stage starts fresh and hands off through files rather than chat, so engineers with little front-end confidence can ship prototypes that look and behave like the product.
+
 ---
 
 ## Carousel
