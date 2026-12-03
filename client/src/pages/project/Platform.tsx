@@ -45,8 +45,7 @@ export default function PlatformProject() {
           </section>
 
           {/* The prototyping skills: structure, implement, refine, and the guides they read */}
-          {/* wider than the other media so the diagram's labels stay legible */}
-          <figure className="w-full lg:w-[62%] mx-auto">
+          <figure className="media-width">
             <PodiumSkills />
           </figure>
 
