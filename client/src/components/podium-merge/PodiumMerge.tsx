@@ -6,8 +6,9 @@ import "./podium-merge.css";
  *
  *   The header stays put; the IP candidate cards scroll: › steps one card,
  *   » jumps to the end, « jumps back. Then card 2 is retained (purple) and
- *   cards 3 and 4 are merged (green), one by one. Plays once each time it
- *   scrolls into view and rests on the merged state; resets out of view.
+ *   cards 3 and 4 are merged (green), one by one. After a moment on the
+ *   merged state it dissolves back to the first frame, pauses 2.5s and plays
+ *   again, for as long as it's in view; resets out of view.
  *
  * Built from the 2x exports (2560 x 1360): the header, the full eight-card
  * row (from the wide export) and the highlighted cards, positioned in their
@@ -22,7 +23,7 @@ const END = 4264 - 58 - 2560; // last card's right edge lands 58px from the edge
 
 const STEPS = [
   "rest", "nextPress", "next", "lastPress", "last", "firstPress", "first",
-  "retainPress", "retained", "merge3Press", "merged3", "merge4Press", "merged4",
+  "retainPress", "retained", "merge3Press", "merged3", "merge4Press", "merged4", "reset",
 ] as const;
 type Step = (typeof STEPS)[number];
 const at = (s: Step) => STEPS.indexOf(s);
@@ -30,7 +31,13 @@ const TIMELINE: [Step, number][] = [
   ["nextPress", 900], ["next", 1050], ["lastPress", 2000], ["last", 2150],
   ["firstPress", 3700], ["first", 3850], ["retainPress", 5300], ["retained", 5450],
   ["merge3Press", 6400], ["merged3", 6550], ["merge4Press", 7400], ["merged4", 7550],
+  ["reset", 9050], // hold on merged, then dissolve back to the first frame
 ];
+/** 0.8 = 20% quicker than first built; transitions scale with it */
+const SPEED = 0.8;
+const DISSOLVE_MS = 700;
+const PAUSE_MS = 2500; // on the first frame before it plays again
+const LOOP_MS = 9050 * SPEED + DISSOLVE_MS + PAUSE_MS;
 
 // press targets (px in the export)
 const BTN = {
@@ -79,7 +86,14 @@ export default function PodiumMerge() {
             armed = false;
             clear();
             setInstant(false);
-            timers = TIMELINE.map(([s, ms]) => window.setTimeout(() => setN(at(s)), ms + 400));
+            // play, dissolve back, pause, and go again while in view
+            const run = (start: number) => {
+              TIMELINE.forEach(([s, ms]) => timers.push(window.setTimeout(() => setN(at(s)), start + ms * SPEED)));
+              timers.push(window.setTimeout(() => setN(0), start + LOOP_MS - PAUSE_MS));
+              timers.push(window.setTimeout(() => run(0), start + LOOP_MS));
+            };
+            timers = [];
+            run(400);
           } else if (e.intersectionRatio === 0) {
             armed = true;
             clear();
@@ -100,7 +114,12 @@ export default function PodiumMerge() {
   const from = (s: Step) => n >= at(s);
   const is = (s: Step) => n === at(s);
   const scroll = from("first") ? 0 : from("last") ? END : from("next") ? STEP : 0;
-  const scrollMs = from("first") ? 900 : from("last") ? 900 : 550;
+  const scrollMs = (from("first") ? 900 : from("last") ? 900 : 550) * SPEED;
+  const reset = is("reset");
+  const lit = (s: Step) => ({
+    opacity: from(s) && !reset ? 1 : 0,
+    transitionDuration: `${reset ? DISSOLVE_MS : 260 * SPEED}ms`,
+  });
 
   return (
     <div
@@ -121,9 +140,9 @@ export default function PodiumMerge() {
           style={{ transform: `translateX(calc(var(--u) * ${-scroll}))`, transitionDuration: `${scrollMs}ms` }}
         >
           <img className="pm-strip-img" src={`${D}/strip.webp`} alt="" draggable={false} />
-          <img className="pm-card" src={`${D}/retained-2.webp`} alt="" draggable={false} style={{ left: `calc(var(--u) * ${668 - STRIP_X})`, opacity: from("retained") ? 1 : 0 }} />
-          <img className="pm-card" src={`${D}/merged-3.webp`} alt="" draggable={false} style={{ left: `calc(var(--u) * ${1176 - STRIP_X})`, opacity: from("merged3") ? 1 : 0 }} />
-          <img className="pm-card" src={`${D}/merged-4.webp`} alt="" draggable={false} style={{ left: `calc(var(--u) * ${1684 - STRIP_X})`, opacity: from("merged4") ? 1 : 0 }} />
+          <img className="pm-card" src={`${D}/retained-2.webp`} alt="" draggable={false} style={{ left: `calc(var(--u) * ${668 - STRIP_X})`, ...lit("retained") }} />
+          <img className="pm-card" src={`${D}/merged-3.webp`} alt="" draggable={false} style={{ left: `calc(var(--u) * ${1176 - STRIP_X})`, ...lit("merged3") }} />
+          <img className="pm-card" src={`${D}/merged-4.webp`} alt="" draggable={false} style={{ left: `calc(var(--u) * ${1684 - STRIP_X})`, ...lit("merged4") }} />
         </div>
       </div>
       <Press box={BTN.next} on={is("nextPress")} />

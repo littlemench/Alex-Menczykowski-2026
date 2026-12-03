@@ -37,13 +37,14 @@
   top: 0;
   width: calc(var(--u) * 508);
   height: 100%;
-  transition: opacity 260ms ease;
+  transition-property: opacity;
+  transition-timing-function: ease;
 }
 .pm-press {
   position: absolute;
   border-radius: calc(var(--u) * 10);
   background: rgba(0, 0, 0, 0);
-  transition: background-color 120ms ease;
+  transition: background-color 100ms ease;
 }
 .pm-press--on { background: rgba(0, 0, 0, 0.1); }
 .pm--instant *, .pm--reduced * { transition: none !important; }
