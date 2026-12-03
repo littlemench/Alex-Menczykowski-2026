@@ -122,7 +122,7 @@ export default function PodiumAgreements() {
   const tY = from("tDown") ? TERR.body - (H - TERR.foot) : 0;
   const head = (k: string) => <img className="pagr-abs" src={`${D}/${k}-head.webp`} alt="" draggable={false} style={{ ...box(96, 0, 2928, HEAD), zIndex: 3 }} />;
   const sub = (k: string) => <img className="pagr-abs" src={`${D}/${k}-sub.webp`} alt="" draggable={false} style={{ ...box(SUB.x, HEAD, SUB.w, H - HEAD), zIndex: 3 }} />;
-  const sidebar = <img className="pagr-abs" src={`${D}/sidebar.webp`} alt="" draggable={false} style={{ ...box(0, 0, 96, H), zIndex: 4 }} />; // product sidenav, pinned
+  const sidebar = <img className="pagr-abs" src={`${D}/sidebar.webp`} alt="" draggable={false} style={{ ...box(0, 0, 96, H), zIndex: 4 }} />; // product sidenav, pinned, with Agreements selected
 
   return (
     <div
@@ -139,6 +139,7 @@ export default function PodiumAgreements() {
       {/* home + create tray */}
       <div className="pagr-layer">
         <img className="pagr-abs" src={`${D}/home.webp`} alt="" draggable={false} style={box(0, 0, 3024, H)} />
+        {sidebar}
         <Press b={[2658, 64, 2894, 135]} on={is("cnPress")} round={16} />
         <span className="pagr-scrim" style={{ ...show("tray"), zIndex: 7 }} />
         <div className="pagr-tray" style={{ ...box(TRAY.x, 0, TRAY.w, H), zIndex: 8, transform: from("tray") ? "none" : "translateX(105%)" }}>
@@ -176,6 +177,7 @@ export default function PodiumAgreements() {
       {/* Blocks: empty */}
       <div className="pagr-layer" style={show("empty")}>
         <img className="pagr-abs" src={`${D}/blocks-empty.webp`} alt="" draggable={false} style={box(0, 0, 3024, H)} />
+        {sidebar}
         <Press b={[1343, 632, 1588, 703]} on={is("addPress")} round={16} />
       </div>
 
