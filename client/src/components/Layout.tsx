@@ -10,7 +10,7 @@ const WHITE = "#FFFFFF";
 const PAGE_THEMES: { match: string; bg: string; fg: string }[] = [
   { match: "/work/kosign", bg: "#0059FF", fg: WHITE },        // KOSIGN blue
   { match: "/work/platform", bg: "#FAFAFA", fg: DARK_GREY },  // Podium Platform: the screens' background
-  { match: "/work/portal", bg: "#E6E8BF", fg: DARK_GREY },    // Kobalt Client Portal (#CDD07F, 50% lighter)
+  { match: "/work/portal", bg: "#E6E8BF", fg: DARK_GREY },    // Kobalt Client Product (#CDD07F, 50% lighter)
   { match: "/work/podium", bg: "#F7F6F6", fg: DARK_GREY },    // Podium Platform (page not built yet)
   { match: "/work/nexus-black", bg: "#000000", fg: WHITE },   // Nexus Black
   { match: "/play/kobalt25", bg: "#141414", fg: WHITE },      // Kobalt25: near-black grey
@@ -92,7 +92,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ) : location.includes('/work/platform') ? (
             <h1 className="m-0 leading-none">Podium Platform</h1>
           ) : location.includes('/work/portal') ? (
-            <h1 className="m-0 leading-none">Kobalt Client Portal</h1>
+            <h1 className="m-0 leading-none">Kobalt Client Product</h1>
           ) : location.startsWith('/work/') ? (
             <h1 className="m-0 leading-none">{location.split('/').pop()?.toUpperCase()}</h1>
           ) : (

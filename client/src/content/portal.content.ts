@@ -4,7 +4,7 @@ export const credit =
   "The Kobalt brand and original website were created by [Spin](https://spin.co.uk/).";
 
 export const meta = {
-  title: "Kobalt Client Portal",
+  title: "Kobalt Client Product",
   // DRAFT — portal.md has no subtitle yet. Replace with the real one.
   subtitle: "One platform for writers, publishers and partners",
 };
