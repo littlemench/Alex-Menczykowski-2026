@@ -15,15 +15,13 @@ export default function PlatformProject() {
       <article className="layout-grid">
         <div className="space-y-24">
 
-          {/* Sub-header + hero image */}
+          {/* Sub-header + hero: the nav dissolving between amra and Kobalt */}
           <div className="space-y-12">
             <div>
               <p className="sub-header">A new generation of data processing tools for the Kobalt music group</p>
             </div>
-            <figure className="media-width mf-wrap">
-              <MediaFrame>
-                <img src="/platform/podium-components.webp" alt="Podium Components: KTech's design system and component registry, with a live example application" />
-              </MediaFrame>
+            <figure className="media-width">
+              <PodiumLockup />
             </figure>
           </div>
 
@@ -33,9 +31,11 @@ export default function PlatformProject() {
             {sections.context.map((p, i) => <p key={i}>{p}</p>)}
           </section>
 
-          {/* One platform, two brands: the nav dissolves between amra and Kobalt */}
-          <figure className="media-width">
-            <PodiumLockup />
+          {/* Podium Components: the design system and component registry */}
+          <figure className="media-width mf-wrap">
+            <MediaFrame>
+              <img src="/platform/podium-components.webp" alt="Podium Components: KTech's design system and component registry, with a live example application" />
+            </MediaFrame>
           </figure>
 
           {/* The real problem */}
@@ -44,9 +44,9 @@ export default function PlatformProject() {
             {sections.realProblem.map((p, i) => <p key={i}>{p}</p>)}
           </section>
 
-          {/* The prototyping skills: structure, implement, refine, and the guides they read */}
+          {/* Agreements: create from a template, then define a block's territories */}
           <figure className="media-width">
-            <PodiumSkills />
+            <PodiumAgreements />
           </figure>
 
           {/* My role */}
@@ -55,9 +55,9 @@ export default function PlatformProject() {
             {sections.myRole.map((p, i) => <p key={i}>{p}</p>)}
           </section>
 
-          {/* Reviewing an IP cluster: scroll, retain, merge */}
+          {/* The prototyping skills: structure, implement, refine */}
           <figure className="media-width">
-            <PodiumMerge />
+            <PodiumSkills />
           </figure>
 
           {/* Strategy */}
@@ -69,9 +69,9 @@ export default function PlatformProject() {
             </ul>
           </section>
 
-          {/* Agreements: create from a template, then define a block's territories */}
+          {/* Work mapping: select versions, then drag writers into shared lanes */}
           <figure className="media-width">
-            <PodiumAgreements />
+            <PodiumMapping />
           </figure>
 
           {/* Proof points */}
@@ -80,9 +80,9 @@ export default function PlatformProject() {
             <ProofPoints sections={proofPointSections} />
           </section>
 
-          {/* Work mapping: select versions, then drag writers into shared lanes */}
+          {/* Reviewing an IP cluster: scroll, retain, merge */}
           <figure className="media-width">
-            <PodiumMapping />
+            <PodiumMerge />
           </figure>
 
           {/* Reflection */}
