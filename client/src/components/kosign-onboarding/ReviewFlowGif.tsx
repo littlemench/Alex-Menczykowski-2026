@@ -67,7 +67,7 @@ function ReviewPhone({ n, typed, instant }: { n: number; typed: number; instant:
       <div className={`ko-screen ${instant ? "ko-instant" : ""}`}>
         {/* Home, then the Paste Spotify links overlay */}
         <AppPage src={G("home")} bg="#fff" style={{ zIndex: 1 }}>
-          <span className="kg-abs" style={{ inset: 0, background: "rgba(0,0,0,0.6)", opacity: from("overlay") ? 1 : 0, transition: "opacity 260ms ease" }} />
+          <span className="kg-abs" style={{ left: 0, top: 0, width: "100%", height: px(900), background: "rgba(0,0,0,0.6)", opacity: from("overlay") ? 1 : 0, transition: "opacity 260ms ease" }} />
           <img
             className="kg-abs"
             src={G("modal")}
@@ -115,7 +115,7 @@ function ReviewPhone({ n, typed, instant }: { n: number; typed: number; instant:
               src={img("card-strip")}
               alt=""
               draggable={false}
-              style={{ top: px(ROW3[0]), height: px(844 - ROW3[0]), ...show("trashArmed") }}
+              style={{ top: px(ROW3[0]), height: px(ROW3[1] - ROW3[0]), ...show("trashArmed") }}
             />
             <Press box={[300, 545, 340, 585]} on={is("trashPress")} />
             <span
