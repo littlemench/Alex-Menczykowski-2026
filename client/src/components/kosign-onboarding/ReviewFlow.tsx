@@ -81,7 +81,7 @@ function ReviewPhone({ n, instant }: { n: number; instant: boolean }) {
               src={img("card-strip")}
               alt=""
               draggable={false}
-              style={{ top: px(ROW3[0]), height: px(844 - ROW3[0]), ...show("trashArmed") }}
+              style={{ top: px(ROW3[0]), height: px(ROW3[1] - ROW3[0]), ...show("trashArmed") }}
             />
             <Press box={[300, 545, 340, 585]} on={is("trashPress")} />
             <span
