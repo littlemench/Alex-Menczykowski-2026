@@ -314,3 +314,9 @@
 .ko-instant,
 .ko-instant * { transition: none !important; }
 .ko--reduced * { transition: none !important; animation: none !important; }
+
+/* ReviewFlowGif (export only) */
+.kg-abs { position: absolute; display: block; max-width: none; }
+.kg-caret { background: #0059ff; animation: kg-blink 1s steps(1) infinite; }
+.kg-caret--solid { animation: none; }
+@keyframes kg-blink { 50% { visibility: hidden; } }

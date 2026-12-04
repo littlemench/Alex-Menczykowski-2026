@@ -14,6 +14,7 @@ import PortalProject from "@/pages/project/Portal";
 import Kobalt25Project from "@/pages/play/Kobalt25";
 import ListJockeyProject from "@/pages/play/ListJockey";
 import ScrollToTop from "@/components/ScrollToTop";
+import ExportKosignReview from "@/pages/ExportKosignReview";
 
 function Router() {
   return (
@@ -30,6 +31,7 @@ function Router() {
         <Route path="/play/kobalt25" component={Kobalt25Project} />
         <Route path="/play/listjockey" component={ListJockeyProject} />
         <Route path="/links" component={Links} />
+        <Route path="/export/kosign-review" component={ExportKosignReview} />
         <Route component={NotFound} />
       </Switch>
     </>
